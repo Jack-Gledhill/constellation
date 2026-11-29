@@ -9,29 +9,20 @@ terraform {
   }
 }
 
-locals {
-  domain = "starsystem.dev"
-  nodes  = ["sagittarius"]
-}
-
 provider "proxmox" {
-  endpoint  = local.nodes[0] + "." + local.domain + ":8006"
+  endpoint  = var.pve_endpoint
   api_token = var.pve_api_token
 }
 
-module "cluster" {
-  source = "modules/cluster"
+data "proxmox_virtual_environment_nodes" "all" {}
 
-  nodes      = local.nodes
-  email_from = "noreply@" + local.domain
-  dns_domain = local.domain
+locals {
+  domain = "starsystem.dev"
+  ssh_public_keys = [
+    "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDEsXiNna1jG3o+80JOtq9w+8tPpbdjwA2FvuCApT63kYV1g+0pU4oPXtH3AfL9m87sQBxd/OyCs+BULYiCSrMxEkzFzGMDfqScOe3tZ4MW/e8GtJACoLigmc52p9nZpTaH9/HwpFWHRcJ4QQAozi6DP1A/idz+ABUo193eM8lM9svQDrtJXMgVmSyXi+L97SgRkabSBes2vXtaxoCWyJGUJyiIR4IHfT8vwMbyw3vxmxvb0BAABiDff0gyc1BYFdYxKYGqk7xaw3xR1RjI7pog0klAC/XQ54gYiNX9Hg4MARLzRIytWO/r1FkSdT0XmZi764HfQlMosPVJKKOSEJVYjTLAxcXo7XCnS7GGAprjCdo8fE/IDBkR5PCyrJYBouKA/bQNBjxpCYpf6SsGkf53l8lcLkUk1pjAKoUakaYgiIsLIZDJlGFi8KYUMGdxlWBI0SLGdC+Qht8fqWmp3tC+TFqvLh5MmjbvAAY94zYNNolWO95OJtj1LbiqRM4QoMWqFQaClHlbj57sP6ZYGSHQXaz5bQZFGRcSPWt6K3Atnl6CtxxjbRp6LabwCx/s5wIkN0ssKGhhn5eNSi8ZnD5drj4PR9cvaaMwztT3EyCL+aFHcYwCUIDyYVByQ3T16ALZO5gHiOtePnXfQrgySh8N1Lj5pwFMr1pfuqjWzx3D/Q== yubikey@jackgledhill.com",
+    "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDHNqGyxT7QeQDjdc4bk88Ha+pvY81ot+UE0W027ecdBcbJUOsfZ607kJk9+CbbI7Zj1fBnuzagYLIDb9LP4tUmayNdGjwetKql3wmCOKlVT+WheIh6OQgr0Fx9Fg/02r9lZDC2Dntx0UvESt2LockL2PiwoyIvUxNTxDsXg/iGQEveSWwcTS609aFp1OStMpxoTK5qcjkKJT4e3G9CQaLh2zntAYgPAg4wILR4dUX7Q/EAXnPGuYCIgCyGQdD2H2jFNTkFUfzrQz4qmwBlR8ba1Lp2UHrn0C8UKiKPUL3mMhP6rraGIxs90NcMQDJK2pD1YjqWIRBitk5/IBWRrkrsg5HQK+eMiXxsRS9t/wDlTLoX5rMTsV/qZVf9ytvqg8raaYqkpU5S2bx4CDl/+Qs281pDEa64sw5GrHtXvF98pDiuyUaq61xuKn/YxQH8XamO0sUPpoVkQr0qQ4YIMs2hgGjd7VPl+TxsQDU8iIDqYfHMmCxPSbvPGPw9K/CWJ2k4TSUpk/luLCLLqWC7UOUxJDKHafhIFMhef0lvVgaTtSnRrEunQfKTBt4wLr5U002WNDBtS8G3Dn/a9EEpbF2Bp4DT5DN+W+TurD3jXZV3vaEYnIG2z0BtrsW71AysB4DL/xytCD7TH6OtcomrdxpyCmDJk8zqwNJgmWgaSPRG7w== yubikey.bak@jackgledhill.com"
+  ]
 }
 
-module "acme" {
-  source = "modules/acme"
-
-  email                 = "admin@" + local.domain
-  certificates          = [for n in local.nodes : { node = n, domain = n + "." + local.domain }]
-  cloudflare_account_id = var.cloudflare_account_id
-  cloudflare_token      = var.cloudflare_token
-}
+# TODO: notifications
+# TODO: file stores

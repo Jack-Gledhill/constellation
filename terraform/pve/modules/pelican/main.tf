@@ -8,3 +8,8 @@ terraform {
     }
   }
 }
+
+locals {
+  subnet_cidr    = "10.30.2.0/24"
+  subnet_gateway = "10.30.0.1"
+}
