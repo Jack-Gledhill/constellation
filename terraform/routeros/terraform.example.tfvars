@@ -1,0 +1,6 @@
+ros_username     = ""
+ros_password     = ""
+smtp_username    = ""
+smtp_password    = ""
+wg_private_key   = ""
+wg_preshared_key = ""
