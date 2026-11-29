@@ -17,7 +17,7 @@ locals {
 }
 
 module "firewall" {
-  source = "firewall"
+  source = "./firewall"
 
   lan_interface_list = routeros_interface_list.lan.name
   wan_interface_list = routeros_interface_list.wan.name
@@ -27,7 +27,7 @@ module "firewall" {
 
 module "system" {
   depends_on = [module.firewall]
-  source     = "system"
+  source     = "./system"
 
   trusted_subnets = [module.local.subnet, module.vpn.subnet]
   smtp_from       = "noreply@" + local.domain

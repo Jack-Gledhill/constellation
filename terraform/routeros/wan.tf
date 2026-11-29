@@ -1,5 +1,5 @@
 module "wan" {
-  source = "wan"
+  source = "./wan"
 }
 
 resource "routeros_interface_list" "wan" {

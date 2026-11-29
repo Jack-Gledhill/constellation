@@ -4,15 +4,50 @@ locals {
       comment      = "HTTP to Traefik"
       protocol     = "tcp"
       from_port    = "80"
-      to_addresses = "10.30.3.2"
+      to_addresses = "10.30.1.2"
       to_ports     = "80"
     },
     {
       comment      = "HTTPS to Traefik"
       protocol     = "tcp"
       from_port    = "443"
-      to_addresses = "10.30.3.2"
+      to_addresses = "10.30.1.2"
       to_ports     = "443"
+    },
+    {
+      comment      = "Minecraft Bedrock to Wings"
+      protocol     = "tcp"
+      from_port    = "19132-19199"
+      to_addresses = "10.30.2.2"
+      to_ports     = "19132-19199"
+    },
+    {
+      comment      = "Minecraft Java to Wings"
+      protocol     = "tcp"
+      from_port    = "25565-25599"
+      to_addresses = "10.30.2.2"
+      to_ports     = "25565-25599"
+    },
+    {
+      comment      = "Minecraft Java Query to Wings"
+      protocol     = "udp"
+      from_port    = "25565-25599"
+      to_addresses = "10.30.2.2"
+      to_ports     = "25565-25599"
+    },
+    {
+      comment      = "Terraria/Satisfactory to Wings"
+      protocol     = "tcp"
+      from_port    = "7777-7799"
+      to_addresses = "10.30.2.2"
+      to_ports     = "7777-7799"
+    },
+    {
+      comment      = "Satisfactory UDP to Wings"
+      protocol     = "udp"
+      from_port    = "7777-7799"
+      to_addresses = "10.30.2.2"
+      to_ports     = "7777-7799"
     }
   ]
 }

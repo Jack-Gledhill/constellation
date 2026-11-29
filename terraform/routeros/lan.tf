@@ -1,5 +1,5 @@
 module "lan" {
-  source = "lan"
+  source = "./lan"
 }
 
 resource "routeros_interface_list" "lan" {
