@@ -1,0 +1,8 @@
+---
+apt:
+  ssmtp:
+    smtp_address: smtp.example.com:587
+    smtp_username: ""
+    smtp_password: "" # Use Ansible Vault for this
+    from_address: noreply@example.com
+    from_domain: example.com

@@ -1,0 +1,4 @@
+// /etc/apt/apt.conf.d/20auto-upgrades
+
+APT::Periodic::Update-Package-Lists "{{ apt.auto_upgrades.update_package_lists_frequency }}";
+APT::Periodic::Unattended-Upgrade "{{ apt.auto_upgrades.unattended_upgrade_frequency }}";

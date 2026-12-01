@@ -1,0 +1,20 @@
+---
+- name: Install mailx provider
+
+  block:
+    - name: Install mailutils and ssmtp
+      ansible.builtin.apt:
+        name:
+          - mailutils
+          - ssmtp
+          - ca-certificates
+        state: present
+        update_cache: yes
+
+    - name: Configure ssmtp
+      ansible.builtin.template:
+        src: templates/ssmtp.conf.j2
+        dest: /etc/ssmtp/ssmtp.conf
+        owner: root
+        group: mail
+        mode: "0640" # U:RW, G:R, O:N

@@ -1,0 +1,12 @@
+# /etc/ssmtp/ssmtp.conf
+
+root={{ apt.ssmtp.from_address }}
+rewriteDomain={{ apt.ssmtp.from_domain }}
+
+mailhub={{ apt.ssmtp.smtp_address }}
+AuthUser={{ apt.ssmtp.smtp_username }}
+AuthPass={{ apt.ssmtp.smtp_password }}
+
+UseTLS=YES
+UseSTARTTLS=YES
+FromLineOverride=NO

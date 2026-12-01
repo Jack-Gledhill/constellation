@@ -1,0 +1,5 @@
+---
+apt:
+  auto_upgrades:
+    update_package_lists_frequency: "7"
+    unattended_upgrade_frequency: "7"

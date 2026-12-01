@@ -1,0 +1,27 @@
+---
+apt:
+  unattended_upgrades:
+    allow_downgrade: true
+    allow_apt_mark_fallback: true
+    skip_on_metered_connections: false
+    only_on_ac_power: true
+    install_on_shutdown: false
+    minimal_steps: true
+    auto_fix_interrupted_dpkg: true
+    download_limit: ""
+    mail:
+      address: "" # Provides an email address to enable email updates
+      when: always # One of 'always', 'only-on-error' and 'on-change'
+    logging:
+      verbose: false
+      debug: false
+      syslog: true
+      syslog_facility: daemon
+    automatic_reboot:
+      enabled: true
+      with_users: true
+      time: "3:00"
+    remove:
+      unused_kernel_packages: true
+      new_unused_dependencies: true
+      unused_dependencies: true
