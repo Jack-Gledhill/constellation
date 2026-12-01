@@ -30,4 +30,4 @@ subprocess-tee==0.4.2
 typing_extensions==4.12.2
 wcmatch==11.2
 yamllint==1.38.0
-zipp==4.1.0
+zipp==4.1.2
