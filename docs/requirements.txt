@@ -39,7 +39,7 @@ pycparser==3.12
 Pygments==2.20.0
 pymdown-extensions==11.0.1
 python-dateutil==4.0.0
-PyYAML==6.0.3
+PyYAML==6.0.4
 pyyaml_env_tag==1.1
 requests==2.34.2
 selectolax==1.0.2
