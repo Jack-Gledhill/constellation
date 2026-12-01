@@ -1,6 +1,6 @@
 babel==2.18.0
 backrefs==8.0
-CacheControl==0.14.4
+CacheControl==0.15.0
 cairocffi==1.7.1
 CairoSVG==2.9.1
 certifi==2026.10.19
