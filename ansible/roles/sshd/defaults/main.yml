@@ -25,3 +25,6 @@ sshd:
     allowed_users: [ ]
     disallowed_groups: [ ]
     disallowed_users: [ ]
+
+  subsystems: [ ]
+  sftp_jails: [ ]

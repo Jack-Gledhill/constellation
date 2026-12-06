@@ -12,6 +12,7 @@ AuthorizedKeysCommandUser {{ sshd.authorized_keys.command_user }}
 
 Banner none
 PrintMotd no
+PrintLastLog no
 
 AllowGroups {{ sshd.acls.allowed_groups }}
 AllowUsers {{ sshd.acls.allowed_users }}
@@ -26,3 +27,15 @@ PermitEmptyPasswords {{ sshd.authentication.permit_empty_passwords }}
 PermitRootLogin {{ sshd.authentication.permit_root_login }}
 
 UsePAM {{ sshd.use_pam }}
+
+{% for s in sshd.subsystems %}
+Subsystem {{ s.name }} {{ s.command }} {{ s.arguments.join(" ") }}
+{% endfor %}
+
+{% for j in sshd.sftp_jails %}
+Match Group {{ j.group }}
+    ChrootDirectory {{ j.directory }}
+    ForceCommand {{ j.command }}
+    AllowTcpForwarding no
+    X11Forwarding no
+{% endfor %}

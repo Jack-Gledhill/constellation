@@ -1,0 +1,12 @@
+---
+- name: Configure login messages
+  when: sshd.install
+
+  block:
+    - name: Add motd script
+      ansible.builtin.copy:
+        src: files/00_login_msg.sh
+        dest: /etc/profile.d/00_login_msg.sh
+        owner: root
+        group: root
+        mode: u=rwx,g=rx,o=rx
