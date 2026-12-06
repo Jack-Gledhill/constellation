@@ -13,4 +13,4 @@ sssd:
     ca_cert: /etc/ssl/certs/ca-certificates.crt # Use a custom path for self-signed certificates
     search_base: dc=example,dc=com
     bind_dn: uid=sssd,ou=people
-    bind_password: password # You should use Ansible Vault to encrypt this password
+    bind_password: "" # You should use Ansible Vault to encrypt this password

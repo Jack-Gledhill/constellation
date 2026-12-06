@@ -1,2 +1,23 @@
 ---
 ansible_become: true
+
+apt:
+  ssmtp:
+    smtp_address: smtp.purelymail.com:587
+    smtp_username: noreply@starsystem.dev
+    smtp_password: "" # TODO
+    from_address: noreply@starsystem.dev
+    from_domain: starsystem.dev
+
+  unattended_upgrades:
+    mail:
+      address: admin@starsystem.dev
+      when: only-on-error
+
+sshd:
+  install: true
+  address_family: inet
+
+  authentication:
+    allow_password: no
+    permit_root_login: prohibit-password

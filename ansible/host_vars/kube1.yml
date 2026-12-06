@@ -10,7 +10,7 @@ k3s:
     init_cluster: true
     role: server
     labels:
-      - proxmox.sinextra.dev/instance-id=200
+      - proxmox.sinextra.dev/instance-id=100
       - topology.kubernetes.io/region=constellation
       - topology.kubernetes.io/zone=sagittarius
     taints: [ ]

@@ -5,7 +5,7 @@ k3s:
   token: # TODO
 
   cluster:
-    domain: hydra.starsystem.dev
+    domain: kube.starsystem.dev
     tls_san: [ ]
 
     service_cidr: 172.16.0.0/16
@@ -13,7 +13,7 @@ k3s:
     cluster_dns: 172.16.0.2
 
     disable:
-      - traefik # Managed ourselves via ArgoCD
-      - local-storage # Managed thru ArgoCD
+      - traefik # Managed via ArgoCD
+      - local-storage # Not needed
       - servicelb # Replaced with MetalLB
     disable_cloud_controller: true
