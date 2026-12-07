@@ -1,4 +1,4 @@
-babel==2.18.0
+babel==2.19.0
 backrefs==8.0
 CacheControl==0.15.0
 cairocffi==1.7.1
