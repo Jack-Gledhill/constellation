@@ -17,15 +17,16 @@ hopefully you find it easier to navigate.
 ## Repository Structure
 
 This is a **monorepo** which means everything relating to Constellation is all kept within this one repository. From a
-DevOps perspective, this tends to add extra unnecessary complexity (though in some cases it also simplifies things!).
+DevOps perspective, this tends to add extra unnecessary complexity (though in some cases it also simplifies things).
 That said, having everything in one repository makes management a lot easier, and also makes for a prettier repository
 😛
 
 ```
 constellation
-├── ansible/          # Ansible Playbooks for automating tasks
+├── ansible/          # Ansible Playbooks for automating VM/LXC setup
 │   ├── group_vars/
 │   ├── host_vars/
+│   ├── playbooks/
 │   ├── roles/
 │   └── inventory.yml
 ├── assets            # Source and rastor files for Constellation's branding
@@ -35,10 +36,14 @@ constellation
 │   ├── overrides/
 │   ├── src/
 │   └── mkdocs.yml
-└── kubernetes        # Kubernetes manifests managed by ArgoCD
-    ├── apps/
-    ├── argocd/
-    └── bootstrap/
+├── kubernetes        # Kubernetes manifests managed by ArgoCD
+│   ├── apps/
+│   ├── argocd/
+│   └── bootstrap/
+└── terraform         # Terraform modules for declaratively configuring networking and VM/LXC machines
+    ├── cloudflare/
+    ├── pve/
+    └── routeros/
 ```
 
 ---
