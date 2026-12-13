@@ -1,0 +1,54 @@
+---
+- name: Install acme.sh
+  when: acme_sh.install
+
+  block:
+    - ansible.builtin.set_fact:
+        install_path: "{{ [acme.sh_install_dir, 'acme.sh'] | ansible.builtin.path_join }}"
+
+    - name: Install apt dependencies
+      ansible.builtin.apt:
+        name:
+          - ca-certificates
+          - curl
+        state: present
+        update_cache: yes
+
+    - name: Create acme.sh unix user
+      ansible.builtin.user:
+        name: "{{ acme_sh.install_user }}"
+        comment: acme.sh certificate manager
+        shell: /bin/bash
+        home: "{{ acme_sh.install_dir }}"
+        create_home: true
+        local: true
+        system: true
+        state: present
+      when: acme_sh.install_user != 'root'
+
+    # This is simpler than going through /etc/passwd
+    # We can't use the above command because it would either no exist when install_user is root
+    # or may change root's details
+    - name: Get acme.sh unix user
+      ansible.builtin.user:
+        name: "{{ acme_sh.install_user }}"
+      register: user
+
+    # Needed when install_user is root
+    - name: Create install directory
+      ansible.builtin.file:
+        path: "{{ acme_sh.install_dir }}"
+        owner: "{{ acme_sh.install_user }}"
+        group: "{{ acme_sh.install_user }}"
+        mode: "0700" # U:RWX, G:N, O:N
+        state: directory
+
+    - name: Download acme.sh installation script
+      ansible.builtin.get_url:
+        url: https://raw.githubusercontent.com/acmesh-official/acme.sh/master/acme.sh
+        dest: "{{ install_path }}"
+        mode: "0700" # U:RWX, G:N, O:N
+
+    - name: Run the acme.sh installation script
+      ansible.builtin.command:
+        cmd: "bash {{ install_path }} --install --home {{ acme_sh.install_dir }} --config-home {{ acme_sh.config_dir }} --cert-home {{ acme_sh.certs_dir }} --accountemail {{ acme_sh.email }} {{ if not acme_sh.install_cron '--nocron' else '' }}"

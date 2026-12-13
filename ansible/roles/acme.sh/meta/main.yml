@@ -1,0 +1,12 @@
+---
+galaxy_info:
+  author: Jack-Gledhill
+  description: Installs and configures acme.sh with the Cloudflare DNS01 challenge
+  license: GPL-3.0
+  min_ansible_version: 11.2.0
+  galaxy_tags:
+    - acme
+    - acme.sh
+    - certbot
+    - cloudflare
+    - lets-encrypt

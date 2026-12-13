@@ -1,0 +1,11 @@
+---
+acme_sh:
+  install: false
+  install_cron: true
+  install_user: acmesh
+
+  install_dir: /opt/acmesh
+  config_dir: ~
+  certs_dir: /etc/ssl/certs
+
+  email: me@example.com
