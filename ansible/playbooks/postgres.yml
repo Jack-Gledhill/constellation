@@ -1,0 +1,5 @@
+---
+- hosts: postgres
+
+  roles:
+    - role: geerlingguy.postgresql

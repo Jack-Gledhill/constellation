@@ -1,0 +1,37 @@
+---
+postgresql_python_library: python3-psycopg2
+
+postgresql_restarted_state: restarted
+postgresql_service_state: started
+postgresql_service_enabled: true
+
+postgresql_version: 19
+postgresql_auth_method: scram-sha-256
+postgresql_unix_socket_directories:
+  - /var/run/postgresql
+postgresql_locales:
+  - en_US.UTF-8
+postgres_users_no_log: true
+
+postgresql_user: postgres
+postgresql_group: postgres
+
+postgresql_hba_entries:
+  - type: local
+    database: all
+    user: postgres
+    auth_method: peer
+  - type: local
+    database: all
+    user: all
+    auth_method: peer
+  - type: host
+    database: all
+    user: all
+    auth_method: "{{ postgresql_auth_method }}"
+    address: 127.0.0.1/32
+  - type: host
+    database: all
+    user: all
+    address: ::1/128
+    auth_method: "{{ postgresql_auth_method }}"
