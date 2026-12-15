@@ -36,7 +36,7 @@ pillow==13.0.0
 platformdirs==4.12.4
 properdocs==1.6.7
 pycparser==3.12
-Pygments==2.20.0
+Pygments==2.21.0
 pymdown-extensions==11.0.1
 python-dateutil==4.0.0
 PyYAML==6.0.4
