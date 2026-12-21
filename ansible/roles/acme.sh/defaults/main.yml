@@ -1,11 +1,29 @@
 ---
 acme_sh:
   install: false
-  install_cron: true
-  install_user: acmesh
+  install_user: acme # cannot be 'root'
+  install_dir: /etc/acme # configs and certs are saved here
 
-  install_dir: /opt/acmesh
-  config_dir: ~
-  certs_dir: /etc/ssl/certs
+  notifications:
+    enabled: false
+    from: "" # only needed when using sendmail
+    to: ""
+    # 0: no notifications
+    # 1: only on error
+    # 2: on error or successful renew
+    # 3: on error or cert is skipped/renewed
+    level: 1
+    # 0: send notifications in bulk
+    # 1: send one notification per cert
+    mode: 0
 
-  email: me@example.com
+  accounts: [ ]
+    # - server: letsencrypt
+  #   email: admin@example.com
+
+  certificates: [ ]
+    # - domain: example.com
+    #   server: letsencrypt # see https://github.com/acmesh-official/acme.sh/wiki/Server
+    #   key_length: ec-521 # see https://github.com/acmesh-official/acme.sh#1%EF%B8%8F⃣1%EF%B8%8F⃣-choose-a-certificate-key-type
+    #   cloudflare_zone_id: ""
+  #   cloudflare_token: ""

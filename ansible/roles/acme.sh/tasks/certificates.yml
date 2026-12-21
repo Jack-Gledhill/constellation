@@ -1,0 +1,42 @@
+---
+- name: Issue certificates for each domain
+  loop: "{{ acme_sh.certificates }}"
+
+  block:
+    - ansible.builtin.set_fact:
+        domain_dir: "{{ [certs_dir, item.domain] | ansible.builtin.path_join }}"
+
+    - name: Create directory for domain
+      ansible.builtin.file:
+        path: "{{ domain_dir }}"
+        owner: "{{ acme_sh.install_user }}"
+        mode: "0600" # U:RW, G:N, O:N
+        state: directory
+
+    - ansible.builtin.set_fact:
+        cert_file_path: "{{ [domain_dir, 'cert.pem'] | ansible.builtin.path_join }}"
+        key_file_path: "{{ [domain_dir, 'key.pem'] | ansible.builtin.path_join }}"
+        fullchain_file_path: "{{ [domain_dir, 'fullchain.pem'] | ansible.builtin.path_join }}"
+
+    - name: Issue configured certificates
+      ansible.builtin.command:
+        chdir: "{{ acme_sh.install_dir }}"
+        argv:
+          - "CF_TOKEN={{ item.cloudflare_token }}"
+          - "CF_ZONE_ID={{ item.cloudflare_zone_id }}"
+          - ./acme.sh
+          - --issue
+          - --dns=dns_cf
+          - "--domain={{ item.domain }}"
+          - "--keylength={{ item.key_length }}"
+          - "--server={{ item.server }}"
+          - "--cert-file={{ cert_file_path }}"
+          - "--key-file={{ key_file_path }}"
+          - "--fullchain-file={{ fullchain_file_path }}"
+      become: true
+      become_method: su
+      become_user: "{{ acme_sh.install_user }}"
+      become_flags: "-s /bin/bash"
+      register: res
+      changed_when: res.rc == 0
+      failed_when: res.rc == 1

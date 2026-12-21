@@ -1,1 +1,10 @@
 ---
+- ansible.builtin.set_fact:
+    config_dir: "{{ [acme_sh.install_dir, 'config'] | ansible.builtin.path_join }}"
+    certs_dir: "{{ [acme_sh.install_dir, 'certs'] | ansible.builtin.path_join }}"
+    log_path: "{{ [acme_sh.install_dir, 'acme.sh.log'] | ansible.builtin.path_join }}"
+
+- import_tasks: install.yml
+- import_tasks: notifications.yml
+- import_tasks: accounts.yml
+- import_tasks: certificates.yml
