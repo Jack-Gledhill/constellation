@@ -1,5 +1,5 @@
 ---
-- name: Install mailx provider
+- name: Install and configure ssmtp
 
   block:
     - name: Install mailutils and ssmtp

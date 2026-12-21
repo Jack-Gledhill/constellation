@@ -1,5 +1,9 @@
 ---
 apt:
+  auto_upgrades:
+    update_package_lists_frequency: "7"
+    unattended_upgrade_frequency: "7"
+
   unattended_upgrades:
     allow_downgrade: true
     allow_apt_mark_fallback: true
@@ -10,8 +14,8 @@ apt:
     auto_fix_interrupted_dpkg: true
     download_limit: ""
     mail:
-      address: "" # Provides an email address to enable email updates
-      when: always # One of 'always', 'only-on-error' and 'on-change'
+      address: "" # Provides an email address to enable email updates, when empty emails are disabled
+      when: only-on-error # One of 'always', 'only-on-error' and 'on-change'
     logging:
       verbose: false
       debug: false

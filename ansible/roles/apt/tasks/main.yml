@@ -1,0 +1,3 @@
+---
+- import_tasks: auto-upgrades.yml
+- import_tasks: unattended-upgrades.yml
