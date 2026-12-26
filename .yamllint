@@ -21,3 +21,5 @@ rules:
   octal-values:
     forbid-implicit-octal: true
     forbid-explicit-octal: true
+  hyphens:
+    max-spaces-after: 1
