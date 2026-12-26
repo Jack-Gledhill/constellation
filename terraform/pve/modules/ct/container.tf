@@ -38,15 +38,6 @@ resource "proxmox_virtual_environment_container" "container" {
     }
   }
 
-  mount_point {
-    path      = "/var/lib/postgresql"
-    volume    = each.value.datastore_id
-    size      = 8
-    backup    = true
-    replicate = false
-    shared    = false
-  }
-
   network_interface {
     bridge   = "vmbr0"
     name     = "eth0"
