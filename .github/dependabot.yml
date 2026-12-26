@@ -1,3 +1,4 @@
+---
 # To get started with Dependabot version updates, you'll need to specify which
 # package ecosystems to update and where the package manifests are located.
 # Please see the documentation for all configuration options:
@@ -10,6 +11,13 @@ updates:
     directory: "/ansible" # Location of package manifests
     schedule:
       interval: "weekly"
+    groups:
+      ansible:
+        applies-to: version-updates
+        patterns:
+          - ansible
+          - ansible-lint
+          - ansible-dev-tools
 
   # --- MkDocs
   - package-ecosystem: "pip" # See documentation for possible values
