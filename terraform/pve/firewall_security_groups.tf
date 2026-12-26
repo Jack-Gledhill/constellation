@@ -9,6 +9,15 @@ resource "proxmox_virtual_environment_cluster_firewall_security_group" "pve" {
     source  = "+" + proxmox_virtual_environment_firewall_ipset.managers.name
     action  = "ACCEPT"
   }
+
+  rule {
+    comment = "Allow NFS clients from the LAN"
+    log     = "warning"
+    type    = "in"
+    dport   = "2049"
+    source  = "+" + proxmox_virtual_environment_firewall_ipset.lan.name
+    action  = "accept"
+  }
 }
 
 resource "proxmox_virtual_environment_cluster_firewall_security_group" "kubernetes" {
