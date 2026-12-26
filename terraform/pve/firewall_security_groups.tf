@@ -33,6 +33,13 @@ resource "proxmox_virtual_environment_cluster_firewall_security_group" "kubernet
   }
 
   rule {
+    comment = "Accept anything from anywhere"
+    log     = "warning"
+    type    = "in"
+    action  = "ACCEPT"
+  }
+
+  rule {
     comment = "Reject SSH from everyone"
     log     = "warning"
     type    = "in"
