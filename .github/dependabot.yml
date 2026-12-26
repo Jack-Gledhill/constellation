@@ -22,3 +22,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+
+  # --- Terraform
+  - package-ecosystem: "terraform"
+    directory: "/terraform"
+    schedule:
+      interval: "weekly"
