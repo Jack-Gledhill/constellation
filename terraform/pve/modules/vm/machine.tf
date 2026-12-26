@@ -106,7 +106,7 @@ resource "proxmox_virtual_environment_firewall_options" "machine_config" {
   vm_id     = var.id
 
   enabled       = true
-  input_policy  = "ACCEPT"
+  input_policy  = "REJECT"
   log_level_in  = "warning"
   output_policy = "ACCEPT"
   log_level_out = "warning"
