@@ -63,21 +63,3 @@ resource "proxmox_virtual_environment_firewall_ipset" "kubernetes" {
     name = "10.30.1.0/24"
   }
 }
-
-resource "proxmox_virtual_environment_firewall_ipset" "kubernetes_nodes" {
-  name    = "kubernetes-nodes"
-  comment = "Kubernetes nodes only"
-
-  cidr {
-    name = "10.30.0.0/24"
-  }
-}
-
-resource "proxmox_virtual_environment_firewall_ipset" "kubernetes_vips" {
-  name    = "kubernetes-vips"
-  comment = "Kubernetes virtual IPs only"
-
-  cidr {
-    name = "10.30.1.0/24"
-  }
-}

@@ -26,4 +26,3 @@ locals {
 }
 
 # TODO: notifications
-# TODO: file stores
