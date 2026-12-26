@@ -8,6 +8,6 @@ collections:
     version: ">=14.1.0"
 roles:
   - name: geerlingguy.postgresql
-    version: ">=4.3.0"
+    version: 4.3.0
   - name: geerlingguy.hdparm
-    version: ">=0.9.0"
+    version: 0.9.0
