@@ -1,13 +1,11 @@
-resource "proxmox_virtual_environment_vm" "kubernetes" {
-  for_each = var.machines
+resource "proxmox_virtual_environment_vm" "machine" {
+  name        = var.hostname
+  description = var.description
+  tags        = var.tags
 
-  name        = each.value.hostname
-  description = each.value.description
-  tags        = ["kubernetes"]
-
-  node_name       = each.value.node
-  vm_id           = each.value.id
-  pool_id         = proxmox_virtual_environment_pool.kubernetes.id
+  node_name       = var.node
+  vm_id           = var.id
+  pool_id         = var.pool_id
   keyboard_layout = "en-gb"
 
   migrate          = true # Migrates the VM when node_name changes instead of deleting and recreating
@@ -15,24 +13,17 @@ resource "proxmox_virtual_environment_vm" "kubernetes" {
   tablet_device    = false
   purge_on_destroy = false
 
-  # Ignore changes made by proxmox-csi plugin
-  lifecycle {
-    ignore_changes = [
-      disk,
-    ]
-  }
-
   agent {
     enabled = true
   }
 
   cpu {
-    cores = each.value.cores
+    cores = var.cores
     type  = "x86-64-v2-AES"
   }
 
   memory {
-    dedicated = each.value.ram
+    dedicated = var.ram
   }
 
   disk {
@@ -50,8 +41,25 @@ resource "proxmox_virtual_environment_vm" "kubernetes" {
     replicate    = false
   }
 
+  dynamic "disk" {
+    for_each = var.disks
+    content {
+      datastore_id = disk.value.datastore_id
+      interface    = disk.value.interface
+      size         = disk.value.size
+      file_format  = "qcow2"
+      cache        = "none"
+      aio          = "io_uring"
+      discard      = "on"
+      ssd          = disk.value.ssd
+      backup       = disk.value.backup
+      iothread     = true
+      replicate    = false
+    }
+  }
+
   dynamic "hostpci" {
-    for_each = each.value.pcie_devices
+    for_each = var.pcie_devices
     content {
       device = hostpci.value.device
       id     = hostpci.value.id
@@ -65,13 +73,13 @@ resource "proxmox_virtual_environment_vm" "kubernetes" {
 
     dns {
       domain  = var.dns_domain
-      servers = [local.subnet_gateway]
+      servers = [var.gateway]
     }
 
     ip_config {
       ipv4 {
-        address = each.value.ip_address
-        gateway = local.subnet_gateway
+        address = var.ip_address
+        gateway = var.gateway
       }
     }
 
@@ -92,11 +100,10 @@ resource "proxmox_virtual_environment_vm" "kubernetes" {
 }
 
 resource "proxmox_virtual_environment_firewall_options" "machine_config" {
-  for_each   = var.machines
-  depends_on = [proxmox_virtual_environment_vm.kubernetes]
+  depends_on = [proxmox_virtual_environment_vm.machine]
 
-  node_name = each.value.node
-  vm_id     = each.value.id
+  node_name = var.node
+  vm_id     = var.id
 
   enabled       = true
   input_policy  = "ACCEPT"
@@ -113,13 +120,14 @@ resource "proxmox_virtual_environment_firewall_options" "machine_config" {
 }
 
 resource "proxmox_virtual_environment_firewall_rules" "machine_rules" {
-  for_each   = var.machines
-  depends_on = [proxmox_virtual_environment_vm.kubernetes]
+  depends_on = [proxmox_virtual_environment_vm.machine]
+  vm_id      = var.id
 
-  vm_id = each.value.id
-
-  rule {
-    security_group = proxmox_virtual_environment_cluster_firewall_security_group.kubernetes.id
-    iface          = "net0"
+  dynamic "rule" {
+    for_each = var.security_groups
+    content {
+      security_group = rule.value
+      iface          = "net0"
+    }
   }
 }

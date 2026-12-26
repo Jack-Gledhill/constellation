@@ -10,3 +10,47 @@ resource "proxmox_virtual_environment_cluster_firewall_security_group" "pve" {
     action  = "ACCEPT"
   }
 }
+
+resource "proxmox_virtual_environment_cluster_firewall_security_group" "kubernetes" {
+  name    = "kubernetes"
+  comment = "Standard firewall rules for kubernetes nodes"
+
+  rule {
+    comment = "Accept all from managers"
+    log     = "warning"
+    type    = "in"
+    source  = "+" + proxmox_virtual_environment_firewall_ipset.managers.name
+    action  = "ACCEPT"
+  }
+
+  rule {
+    comment = "Reject SSH from everyone"
+    log     = "warning"
+    type    = "in"
+    dport   = "22"
+    proto   = "tcp"
+    action  = "REJECT"
+  }
+}
+
+resource "proxmox_virtual_environment_cluster_firewall_security_group" "postgres" {
+  name    = "postgres"
+  comment = "Firewall rules for PostgreSQL servers"
+
+  rule {
+    comment = "Allow all from managers"
+    log     = "warning"
+    type    = "in"
+    source  = "+" + proxmox_virtual_environment_firewall_ipset.managers.name
+    action  = "ACCEPT"
+  }
+
+  rule {
+    comment = "Allow Postgres clients"
+    log     = "warning"
+    type    = "in"
+    dport   = "5432"
+    proto   = "tcp"
+    action  = "ACCEPT"
+  }
+}

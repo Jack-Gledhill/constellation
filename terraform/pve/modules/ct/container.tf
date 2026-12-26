@@ -1,12 +1,10 @@
-resource "proxmox_virtual_environment_container" "postgres" {
-  for_each = var.containers
+resource "proxmox_virtual_environment_container" "container" {
+  vm_id       = var.id
+  description = var.description
+  pool_id     = var.pool_id
+  tags        = var.tags
 
-  vm_id       = each.value.id
-  pool_id     = proxmox_virtual_environment_pool.postgres.id
-  description = each.value.description
-  tags        = ["postgres"]
-
-  node_name        = each.value.node
+  node_name        = var.node
   unprivileged     = true
   started          = true
   protection       = true
@@ -15,17 +13,29 @@ resource "proxmox_virtual_environment_container" "postgres" {
   migrate          = true # LXC will be migrated if node name is changed instead of recreated
 
   cpu {
-    cores = 2
+    cores = var.cores
   }
 
   memory {
-    dedicated = 1024
+    dedicated = var.ram
   }
 
   disk {
     datastore_id = "local"
     size         = 2
     replicate    = false
+  }
+
+  dynamic "mount_point" {
+    for_each = var.mount_points
+    content {
+      path      = mount_point.value.path
+      volume    = mount_point.value.datastore_id
+      size      = mount_point.value.size
+      backup    = mount_point.value.backup
+      replicate = false
+      shared    = false
+    }
   }
 
   mount_point {
@@ -50,17 +60,17 @@ resource "proxmox_virtual_environment_container" "postgres" {
   }
 
   initialization {
-    hostname = each.value.hostname
+    hostname = var.hostname
 
     dns {
       domain  = var.dns_domain
-      servers = [local.subnet_gateway]
+      servers = [var.gateway]
     }
 
     ip_config {
       ipv4 {
-        address = each.value.ip_address
-        gateway = local.subnet_gateway
+        address = var.ip_address
+        gateway = var.gateway
       }
     }
 
@@ -71,11 +81,10 @@ resource "proxmox_virtual_environment_container" "postgres" {
 }
 
 resource "proxmox_virtual_environment_firewall_options" "container_config" {
-  for_each   = var.containers
-  depends_on = [proxmox_virtual_environment_container.postgres]
+  depends_on = [proxmox_virtual_environment_container.container]
 
-  node_name    = each.value.node
-  container_id = each.value.id
+  node_name    = var.node
+  container_id = var.id
 
   enabled       = true
   input_policy  = "REJECT"
@@ -92,13 +101,14 @@ resource "proxmox_virtual_environment_firewall_options" "container_config" {
 }
 
 resource "proxmox_virtual_environment_firewall_rules" "container_rules" {
-  for_each   = var.containers
-  depends_on = [proxmox_virtual_environment_container.postgres]
+  depends_on   = [proxmox_virtual_environment_container.container]
+  container_id = var.id
 
-  container_id = each.value.id
-
-  rule {
-    security_group = proxmox_virtual_environment_cluster_firewall_security_group.postgres.id
-    iface          = "net0"
+  dynamic "rule" {
+    for_each = var.security_groups
+    content {
+      security_group = rule.value
+      iface          = "net0"
+    }
   }
 }
