@@ -1,0 +1,105 @@
+---
+argument_specs:
+  main:
+    short_description: Configures automatic apt package updates
+    description: |-
+      This role configures apt to periodically install available package updates.
+      It can also installed unattended-upgrades, which provides much more granular control of automatic updates.
+    author:
+      - Jack Gledhill
+    options:
+      apt_unattended_upgrades_install:
+        type: bool
+        required: false
+        default: true
+        description: |-
+          When true, installs and configures the unattended-upgrades package.
+      apt_unattended_upgrades_mail_address:
+        type: str
+        required: false
+        description: |-
+          The email address to send notifications to when unattended-upgrades completes an update or encounters an error.
+          For this to work, the host machine will need to have sendmail (or a similar package) installed and configureed.
+          Leaving this empty disables notifications.
+      apt_unattended_upgrades_mail_when:
+        type: str
+        required: false
+        default: only-on-error
+        choices:
+          - always
+          - only-on-error
+          - on-change
+        description: |-
+          Determines when unattended-upgrades sends email notifications.
+          By default, notifications are only sent when unattended-upgrades encounters an error while trying to update a package.
+      apt_unattended_upgrades_automatic_reboot_enabled:
+        type: bool
+        required: false
+        default: true
+        description: |-
+          When true, unattended-upgrades will schedule an automatic system reboot after updates have been installed.
+      apt_unattended_upgrades_automatic_reboot_with_users:
+        type: bool
+        required: false
+        default: true
+        description: |-
+          When false, unattended-upgrades will not automatically reboot if a user is currently logged in.
+      apt_unattended_upgrades_automatic_reboot_time:
+        type: str
+        required: false
+        default: "3:00"
+        description: |-
+          An HH:MM time for when unattended-upgrades will schedule automatic reboots.
+          By default, this is at 3AM.
+      apt_unattended_upgrades_allow_downgrade:
+        type: bool
+        required: false
+        default: true
+        description: |-
+          When true, unattended-upgrades will automatically downgrade packages that have been pinned to specific versions.
+      apt_unattended_upgrades_install_on_shutdown:
+        type: bool
+        required: false
+        default: false
+        description: |-
+          When true, unattended-upgrades will install package updates whenever the host machine is shut down.
+          This can cause hangs on shut downs and reboots, especially if the network is interrupted in the process.
+      apt_unattended_upgrades_minimal_steps:
+        type: bool
+        required: false
+        default: true
+        description: |-
+          When true, automatic updates are broken down into the smallest steps possible so that a system shutdown mid-update is possible.
+      apt_unattended_upgrades_auto_fix_interrupted_dpkg:
+        type: bool
+        required: false
+        default: true
+        description: |-
+          If dpkg exits uncleanly, unattended-upgrades can fix it when this variable is true.
+          This allows updates to continue even if power is lost mid-update when power is restored.
+      apt_unattended_upgrades_remove_unused_kernel_packages:
+        type: bool
+        required: false
+        default: true
+        description: |-
+          If true, allows unattended-upgrades to remove unused kernel packages.
+      apt_unattended_upgrades_remove_new_unused_dependencies:
+        type: bool
+        required: false
+        default: true
+        description: |-
+          When true, unattended-upgrades will remove newly unused packages after an update completes.
+      apt_unattended_upgrades_remove_unused_dependencies:
+        type: bool
+        required: false
+        default: true
+        description: |-
+          When true, allows unattended-upgrades to remove unused dependencies.
+
+  uninstall:
+    short_description: Resets apt updates and uninstalls unattended-upgrades
+    description: |-
+      Use this entrypoint to undo the configurations added by this role.
+      It will also remove the unattended-upgrades package if installed.
+    author:
+      - Jack Gledhill

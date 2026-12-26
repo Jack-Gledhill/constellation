@@ -1,0 +1,29 @@
+---
+- name: Optimise power draw settings
+  hosts: pve
+  tasks:
+    - import_role: cpupower
+    - import_role: powertop
+
+- name: Configure system security and updates
+  hosts: pve
+  tasks:
+    - import_role: ssmtp
+    - import_role: sshd
+    - import_role: apt
+
+- name: Install NVIDIA drivers
+  hosts: pve
+  tasks:
+    - import_role: nvidia
+
+- name: Configure ZFS and drives
+  hosts: pve
+  tasks:
+    - import_role: geerlingguy.hdparm
+    - name: Create ZFS datasets
+      community.general.zfs:
+        name: "{{ item.path }}"
+        extra_zfs_properties: "{{ item.properties }}"
+        state: present
+      loop: "{{ zfs_datasets }}"

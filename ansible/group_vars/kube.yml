@@ -1,0 +1,19 @@
+---
+kube_join_server: https://kube1.starsystem.dev:6443
+kube_join_token: "" # TODO
+
+kube_bootstrap_repository_path: https://github.com/Jack-Gledhill/constellation/kubernetes/bootstrap
+kube_bootstrap_infisical_client_id: "" # TODO
+kube_bootstrap_infisical_client_secret: "" # TODO
+
+kube_cluster_domain: cluster.local
+kube_cluster_tls_san:
+  - kube.starsystem.dev
+kube_cluster_service_cidr: 172.16.0.0/16
+kube_cluster_pod_cidr: 172.17.0.0/16
+kube_cluster_dns_ip: 172.16.0.2
+kube_cluster_disable_cloud_controller: true
+kube_cluster_disable:
+  - traefik # Managed via ArgoCD
+  - local-storage # Not needed
+  - servicelb # Replaced with MetalLB

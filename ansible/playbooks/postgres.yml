@@ -1,5 +1,9 @@
 ---
-- hosts: postgres
-
-  roles:
-    - role: geerlingguy.postgresql
+- name: Setup PostgreSQL node
+  hosts: postgres
+  tasks:
+    - import_role: ssmtp
+    - import_role: sshd
+    - import_role: apt
+    - import_role: acme
+    - import_role: postgres

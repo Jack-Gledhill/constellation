@@ -1,0 +1,4 @@
+---
+sssd_domain_config_path: "/etc/sssd/conf.d/{{ sssd_domain_name }}.conf"
+sssd_config_path: /etc/sssd/sssd.conf
+sssd_nsswitch_path: /etc/nsswitch.conf

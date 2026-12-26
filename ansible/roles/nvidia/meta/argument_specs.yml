@@ -1,0 +1,50 @@
+---
+argument_specs:
+  main:
+    short_description: Installs an NVIDIA driver and/or the NVIDIA Container Toolkit
+    description: |-
+      This role installs a specific version of the proprietary NVIDIA Linux drivers for either x86 or arm64.
+      It exposes a variable to allow users to either install the full Kernel modules or the userspace modules for LXCs.
+      It can also be used to install the NVIDIA Container Toolkit and configure the runtime for either containerd or docker.
+    author:
+      - Jack Gledhill
+    options:
+      nvidia_drivers_version:
+        type: str
+        required: false
+        description: |-
+          The version of the proprietary NVIDIA Linux driver to install.
+          If an empty string is provided, this step is skipped.
+      nvidia_drivers_installer_args:
+        type: list
+        elements: str
+        required: false
+        default:
+          - --dkms
+        description: |-
+          A list of arguments to pass to the driver installer.
+          This variable can be used to selectively install either the entire driver, or skip the Kernel modules when using LXCs.
+      nvidia_container_toolkit_version:
+        type: str
+        required: false
+        description: |-
+          The version of the NVIDIA Container Toolkit to install.
+          If an empty string is provided, this step is skipped.
+      nvidia_container_toolkit_runtime:
+        type: str
+        required: false
+        default: containerd
+        choices:
+          - containerd
+          - docker
+        description: |-
+          The runtime to configure the NVIDIA Container Toolkit for.
+          This variable defaults to `containerd`, which is appropriate for k3s machines.
+          When running Docker, this should be set to `docker`.
+      nvidia_container_toolkit_rootless:
+        type: bool
+        required: false
+        default: false
+        description: |-
+          When true, the Container Toolkit is installed to not require access to cgroups, which is necessary for LXC machines.
+          Leave this at the default when installing on bare metal or VMs.

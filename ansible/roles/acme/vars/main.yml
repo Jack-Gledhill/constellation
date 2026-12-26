@@ -1,0 +1,75 @@
+---
+acme_user: acme # cannot be 'root'
+acme_user_group: mail # certain mail binaries may require the user to be in the mail group
+
+acme_auto_upgrade: 1 # set to 0 to disable
+
+acme_install_dir: /etc/acme # configs and certs are saved here
+acme_config_dir: "{{ [acme_install_dir, 'config'] | ansible.builtin.path_join }}"
+acme_certs_dir: "{{ [acme_install_dir, 'certs'] | ansible.builtin.path_join }}"
+
+acme_log_path: "{{ [acme_install_dir, 'acme.sh.log'] | ansible.builtin.path_join }}"
+acme_log_level: 1 # 1: debug, 2: debug+
+acme_syslog_level: 6 # 0: none, 3: error, 6: info, 7: debug
+
+acme_notifications_hook: mail
+# 0: send notifications in bulk
+# 1: send one notification per cert
+acme_notifications_mode: 0
+acme_notifications_source: "{{ ansible_fqdn }}"
+
+acme_valid_notification_hooks:
+  - mail
+  - mailgun
+  - sendgrid
+  - slack
+  - slack_app
+  - postmark
+  - pushover
+  - ifttt
+  - xmpp
+  - dingtalk
+  - cqhttp
+  - teams
+  - smtp
+  - telegram
+  - pushbullet
+  - feishu
+  - bark
+  - gotify
+  - weixin_work
+  - discord
+  - callmebotWhatsApp
+  - customscript
+  - aws_ses
+  - mattermost
+  - ntfy
+  - opsgenie
+  - matrix
+  - waha
+  - healthchecks
+acme_valid_notification_binaries:
+  - sendmail
+  - ssmtp
+  - mutt
+  - mail
+  - msmtp
+
+acme_valid_servers:
+  - letsencrypt
+  - letsencrypt_test
+  - zerossl
+  - sslcom
+  - google
+  - googletest
+  - actalis
+acme_valid_keylengths:
+  - ec-384
+  - ec-521
+  - 2048
+  - 3072
+  - 4096
+  - 8192
+  - mldsa-44
+  - mldsa-65
+  - mldsa-87

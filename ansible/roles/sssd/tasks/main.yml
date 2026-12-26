@@ -1,4 +1,46 @@
 ---
-- import_tasks: install.yml
-- import_tasks: pam.yml
-- import_tasks: nss.yml
+- name: Install SSSD and enroll in LDAP domain
+  block:
+    - name: Install SSSD and dependencies
+      ansible.builtin.apt:
+        name:
+          - sssd
+          - sssd-tools
+          - libsss-sudo
+          - libnss-sss
+          - libpam-sss
+        state: present
+        update_cache: yes
+
+    - name: Set global SSSD configuration
+      ansible.builtin.template:
+        src: templates/sssd.conf.j2
+        dest: "{{ sssd_config_path }}"
+        owner: root
+        group: root
+        mode: "u=rw,g=,o="
+
+    - name: Add LDAP domain configuration
+      ansible.builtin.template:
+        src: templates/domain.conf.j2
+        dest: "{{ sssd_domain_config_path }}"
+        owner: root
+        group: root
+        mode: "u=rw,g=,o="
+
+    - name: Verify configuration
+      ansible.builtin.command: sssctl config-check
+      register: config_check
+      failed_when: config_check.rc != 0
+      notify: Restart sssd
+
+- name: Add SSSD to Name Switch Service
+  ansible.builtin.copy:
+    src: files/nsswitch.conf
+    dest: "{{ sssd_nsswitch_path }}"
+    owner: root
+    group: root
+    mode: "u=rw,g=r,o=r"
+
+- name: Enable automatic home directory creation
+  ansible.builtin.command: pam-auth-update --enable mkhomedir

@@ -1,0 +1,17 @@
+---
+apt_auto_upgrades_config_path: /etc/apt/apt.conf.d/20auto-upgrades
+apt_unattended_upgrades_config_path: /etc/apt/apt.conf.d/50unattended-upgrades
+
+apt_auto_upgrades_update_package_lists_frequency: "7"
+apt_auto_upgrades_unattended_upgrade_frequency: "7"
+
+apt_unattended_upgrades_allow_apt_mark_fallback: true
+apt_unattended_upgrades_skip_on_metered_connections: false
+apt_unattended_upgrades_only_on_ac_power: true
+
+apt_unattended_upgrades_download_limit: ""
+
+apt_unattended_upgrades_logging_verbose: false
+apt_unattended_upgrades_logging_debug: false
+apt_unattended_upgrades_logging_syslog: true
+apt_unattended_upgrades_logging_syslog_facility: daemon

@@ -3,26 +3,15 @@ ansible_user: root
 ansible_host: kube1.starsystem.dev
 ansible_port: 22
 
-k3s:
-  server: ""
+kube_join_server: ""
+kube_node_init_cluster: true
+kube_node_role: server
+kube_node_labels: [ ]
+kube_node_taints: [ ]
 
-  node:
-    init_cluster: true
-    role: server
-    labels:
-      - proxmox.sinextra.dev/instance-id=100
-      - topology.kubernetes.io/region=constellation
-      - topology.kubernetes.io/zone=sagittarius
-    taints: [ ]
-
-nvidia:
-  drivers:
-    install: true
-    version: 580.178.04
-    installer_args:
-      - --dkms
-  container_toolkit:
-    install: true
-    version: 1.20.1
-    runtime: containerd
-    rootless: false
+nvidia_drivers_version: 580.178.04
+nvidia_drivers_installer_args:
+  - --dkms
+nvidia_container_toolkit_version: 1.20.1
+nvidia_container_toolkit_runtime: containerd
+nvidia_container_toolkit_rootless: false

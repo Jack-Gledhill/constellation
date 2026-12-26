@@ -1,7 +1,6 @@
 .idea/
 .vscode/
 .env
-inventory.yml
 .lock
 .venv/
 .cache/

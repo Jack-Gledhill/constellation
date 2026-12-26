@@ -1,0 +1,39 @@
+---
+- name: Install acme.sh
+  block:
+    - name: Install apt dependencies
+      ansible.builtin.apt:
+        name:
+          - ca-certificates
+          - curl
+          - cron
+          - openssl
+          - socat
+        state: present
+        update_cache: yes
+
+    - name: Download acme.sh installation script
+      ansible.builtin.get_url:
+        url: https://raw.githubusercontent.com/acmesh-official/acme.sh/master/acme.sh
+        dest: /tmp/acme.sh
+        owner: "{{ acme_user }}"
+        mode: "u=rwx,g=,o="
+
+    - name: Run the acme.sh installation script as the service user
+      ansible.builtin.command:
+        chdir: /tmp
+        argv:
+          - ./acme.sh
+          - --install
+          - --install-cronjob
+          - "--auto-upgrade={{ acme_auto_upgrade | int }}"
+          - "--home={{ acme_install_dir }}"
+          - "--config-home={{ acme_config_dir }}"
+          - "--cert-home={{ acme_certs_dir }}"
+          - "--log={{ acme_log_path }}"
+          - "--log-level={{ acme_log_level | int }}"
+          - "--syslog={{ acme_syslog_level | int }}"
+      become: true
+      become_method: su
+      become_user: "{{ acme_user }}"
+      become_flags: "-s /bin/bash"

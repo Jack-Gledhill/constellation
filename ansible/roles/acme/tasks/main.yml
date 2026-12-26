@@ -1,0 +1,6 @@
+---
+- import_tasks: user.yml
+- import_tasks: install.yml
+- import_tasks: notifications.yml
+- import_tasks: accounts.yml
+- import_tasks: certificates.yml

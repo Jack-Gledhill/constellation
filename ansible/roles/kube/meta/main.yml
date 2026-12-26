@@ -1,0 +1,19 @@
+---
+galaxy_info:
+  role_name: kube
+  namespace: jack_gledhill
+  description: Creates a k3s cluster with any number of control plane and worker nodes
+  author: Jack Gledhill
+  license: GPL-3.0
+  min_ansible_version: 2.18.3
+  platforms:
+    - name: Debian
+      versions:
+        - trixie
+        - bookworm
+  galaxy_tags:
+    - kubernetes
+    - high-availability
+    - k3s
+collections:
+  - kubernetes.core

@@ -1,0 +1,30 @@
+---
+- import_tasks: leave.yml
+
+- name: Uninstall SSSD
+  block:
+    - name: Delete SSSD global config
+      ansible.builtin.file:
+        path: "{{ sssd_config_path }}"
+        state: absent
+
+    - name: Remove sss from PAM
+      ansible.builtin.command: pam-auth-update --remove sss
+
+    - name: Remove sssd from nsswitch.conf
+      ansible.builtin.copy:
+        src: files/nsswitch.default.conf
+        dest: "{{ sssd_nsswitch_path }}"
+        owner: root
+        group: root
+        mode: "u=rw,g=r,o=r"
+
+    - name: Uninstall sssd packages
+      ansible.builtin.apt:
+        name:
+          - sssd
+          - sssd-tools
+          - libsss-sudo
+          - libnss-sss
+          - libpam-sss
+        state: absent

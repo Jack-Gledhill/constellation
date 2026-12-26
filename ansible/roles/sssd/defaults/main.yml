@@ -1,16 +1,10 @@
 ---
-sssd:
-  install: false
-  configure_pam: false
-  configure_nss: false
+sssd_domain_name: ""
+sssd_default_home_directory: /home/%u
+sssd_default_shell: /usr/sbin/nologin
 
-  domain_name: ""
-  default_home_directory: /home/%u
-  default_shell: /usr/sbin/nologin
-
-  ldap:
-    uri: ldaps://ldap.example.com/
-    ca_cert: /etc/ssl/certs/ca-certificates.crt # Use a custom path for self-signed certificates
-    search_base: dc=example,dc=com
-    bind_dn: uid=sssd,ou=people
-    bind_password: "" # You should use Ansible Vault to encrypt this password
+sssd_ldap_uri: ""
+sssd_ldap_ca_cert: /etc/ssl/certs/ca-certificates.crt # Use a custom path for self-signed certificates
+sssd_ldap_search_base: ""
+sssd_ldap_bind_dn: ""
+sssd_ldap_bind_password: "" # You should use Ansible Vault to encrypt this password

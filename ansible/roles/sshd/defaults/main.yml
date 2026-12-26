@@ -1,30 +1,23 @@
 ---
-sshd:
-  install: false
+sshd_use_pam: "no" # set to 'yes' when using SSSD
 
-  address_family: any # use inet for IPv4 only or inet6 for IPv6 only
-  listen_address: 0.0.0.0
-  port: 22
-  log_level: ERROR # can also be 'QUIET', 'FATAL', 'ERROR', 'INFO', 'VERBOSE' or 'DEBUG'
-  use_pam: no # set to 'yes' when using SSSD
+sshd_allow_password: "yes"
+sshd_allow_pubkey: "yes"
+sshd_permit_root_login: "no" # can also be 'prohibit-password', 'forced-commands-only' or 'yes'
 
-  authentication:
-    allow_keyboard_interactive: no
-    allow_password: yes
-    allow_pubkey: yes
-    permit_root_login: no # can also be 'prohibit-password', 'forced-commands-only' or 'yes'
-    permit_empty_passwords: no
+sshd_authorized_keys_command: "" # use '/usr/bin/sss_ssh_authorizedkeys' when in an SSSD domain
 
-  authorized_keys:
-    command: "" # use '/usr/bin/sss_ssh_authorizedkeys' when in an SSSD domain
-    command_user: nobody
-    file: .ssh/authorized_keys .ssh/authorized_keys2
+sshd_allowed_groups: [ ]
+sshd_allowed_users: [ ]
+sshd_disallowed_groups: [ ]
+sshd_disallowed_users: [ ]
 
-  acls:
-    allowed_groups: [ ]
-    allowed_users: [ ]
-    disallowed_groups: [ ]
-    disallowed_users: [ ]
+sshd_subsystems: [ ]
+#  - name: sftp
+#    command: internal-sftp
+#    arguments: [ ]
 
-  subsystems: [ ]
-  sftp_jails: [ ]
+sshd_sftp_jails: [ ]
+#  - group: sftp
+#    command: internal-sftp
+#    directory: /home

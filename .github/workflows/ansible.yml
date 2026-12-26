@@ -1,0 +1,32 @@
+name: Test Ansible roles and playbooks
+on:
+  push:
+    paths:
+      - "ansible/*"
+      - ".github/workflows/ansible.yml"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: [ "3.14", "3.15" ]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: ansible/
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install pip dependencies
+        run: pip3 install -r requirements.txt
+
+      - name: Install Ansible dependencies
+        run: ansible-galaxy install -r requirements.yml
+
+      - name: Lint the repository
+        run: |
+          yamllint .
+          ansible-lint

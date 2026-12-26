@@ -1,0 +1,132 @@
+---
+argument_specs:
+  main:
+    short_description: Installs acme.sh and manages automatic certificate generation and renewal
+    description: |-
+      This role installs the acme.sh script and configures it to issue/renew certificates via an ACME provider.
+    author:
+      - Jack Gledhill
+    options:
+      acme_notifications_enabled:
+        type: bool
+        required: false
+        default: false
+        description: |-
+          When true, configures notifications when acme.sh makes a change or encounters an error.
+      acme_notifications_from:
+        type: str
+        required: false
+        description: |-
+          The sender email address to use when sending email notifications.
+      acme_notifications_to:
+        type: str
+        required: false
+        description: |-
+          The email address to send email notifications to.
+      acme_notifications_level:
+        type: int
+        required: false
+        default: 1
+        choices:
+          - 0
+          - 1
+          - 2
+          - 3
+        description: |-
+          Determines when acme.sh will send notifications.
+          0 disables notifications entirely.
+          1 only sends notifications when an error occurs.
+          2 sends notifications when a certificate is renewed or an error occurs.
+          3 sends notifications when a certificate is renewed or skipped, or an error occurs.
+      acme_notifications_binary:
+        type: str
+        required: false
+        default: ssmtp
+        choices:
+          - sendmail
+          - ssmtp
+          - mutt
+          - mail
+          - msmtp
+        description: |-
+          The binary to use to send email notifications via.
+      acme_accounts:
+        type: list
+        elements: dict
+        default: []
+        description: |-
+          A list of ACME accounts to register with different providers which can then be used to issue certificates.
+        options:
+          email:
+            type: str
+            required: true
+            description: |-
+              The email address that should own the ACME account.
+              This should be an inbox that is monitored, as ACME providers sometimes send emails regarding certificates.
+          server:
+            type: str
+            required: true
+            choices:
+              - letsencrypt
+              - letsencrypt_test
+              - zerossl
+              - sslcom
+              - google
+              - googletest
+              - actalis
+            description: |-
+              The name of the ACME provider to register an account for.
+      acme_certificates:
+        type: list
+        elements: dict
+        required: false
+        default: []
+        description: |-
+          A list of certificates to issue via acme.sh.
+        options:
+          domain:
+            type: str
+            required: true
+            description: |-
+              The FQDN of the domain to issue the certificate for.
+              This can also be a subdomain, or a wildcard subdomain.
+          server:
+            type: str
+            required: true
+            choices:
+              - letsencrypt
+              - letsencrypt_test
+              - zerossl
+              - sslcom
+              - google
+              - googletest
+              - actalis
+            description: |-
+              The ACME provider to use to issue/renew this certificate.
+              For the certificate to be issued, an account for this provider must exist or be given in `acme_accounts`.
+          key_length:
+            type: str
+            required: true
+            choices:
+              - ec-384
+              - ec-521
+              - 2048
+              - 3072
+              - 4096
+              - 8192
+              - mldsa-44
+              - mldsa-65
+              - mldsa-87
+            description: |-
+              Determines the algorithm and length of the keypair generated for a domain.
+              You should check the given `server` supports your chosen key length and algorithm.
+          cloudflare_zone_id:
+            type: str
+            required: true
+            description: |-
+              The ID of a Cloudflare Zone (i.e. root domain) which will be used to create the DNS01 challenge response record.
+          cloudflare_token:
+            type: str
+            required: true
+            description: |-
+              A Cloudflare token to use when authenticating to the Cloudflare API to create the challenge response record.

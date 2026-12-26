@@ -1,0 +1,2 @@
+---
+powertop_systemd_path: /etc/systemd/system/powertop.service

@@ -1,0 +1,9 @@
+---
+cpupower_systemd_service_path: /etc/systemd/system/cpupower.service
+cpupower_valid_governors:
+  - performance
+  - schedutil
+  - powersave
+  - userspace
+  - ondemand
+  - conservative

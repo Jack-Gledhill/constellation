@@ -1,0 +1,23 @@
+---
+- name: Install and configure powertop auto-tune
+  block:
+    - name: Install powertop via apt
+      ansible.builtin.apt:
+        name: powertop
+        state: present
+        update_cache: true
+
+    - name: Copy systemd file to remote
+      ansible.builtin.copy:
+        src: files/powertop.service
+        dest: "{{ powertop_systemd_path }}"
+        owner: root
+        group: root
+        mode: "u=rwx,g=rx,o=rx"
+
+    - name: Enable systemd service
+      ansible.builtin.systemd_service:
+        name: powertop
+        daemon_reload: true
+        enabled: true
+        state: started

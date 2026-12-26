@@ -1,0 +1,33 @@
+---
+- name: Leave the LDAP domain
+  block:
+    - name: Stop SSSD service
+      ansible.builtin.systemd_service:
+        name: sssd
+        state: stopped
+
+    - name: Delete SSSD cache
+      ansible.builtin.file:
+        path: /var/lib/sss/db
+        state: absent
+
+    - name: Delete SSSD domain config
+      ansible.builtin.file:
+        path: "{{ sssd_domain_config_path }}"
+        state: absent
+
+    - name: Remove domain from global config
+      ansible.builtin.template:
+        src: templates/sssd.conf.j2
+        dest: "{{ sssd_config_path }}"
+        owner: root
+        group: root
+        mode: "u=rw,g=,o="
+      vars:
+        sssd_domain_name: ""
+
+    - name: Verify configuration
+      ansible.builtin.command: sssctl config-check
+      register: config_check
+      failed_when: config_check.rc != 0
+      notify: Restart sssd

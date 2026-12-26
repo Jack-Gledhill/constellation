@@ -1,11 +1,11 @@
 # /etc/ssmtp/ssmtp.conf
 
-root={{ ssmtp.from_address }}
-rewriteDomain={{ ssmtp.from_domain }}
+root={{ ssmtp_from_address }}
+rewriteDomain={{ ssmtp_from_domain }}
 
-mailhub={{ ssmtp.smtp_address }}
-AuthUser={{ ssmtp.smtp_username }}
-AuthPass={{ ssmtp.smtp_password }}
+mailhub={{ ssmtp_smtp_address }}
+AuthUser={{ ssmtp_smtp_username }}
+AuthPass={{ ssmtp_smtp_password }}
 
 UseTLS=YES
 UseSTARTTLS=YES

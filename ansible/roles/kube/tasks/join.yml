@@ -1,0 +1,16 @@
+---
+- import_tasks: _download.yml
+
+- name: Join nodes to an existing cluster
+  when: not kube_node_init_cluster | bool
+  block:
+    - name: Run k3s installer
+      ansible.builtin.command:
+        argv:
+          - "{{ kube_k3s_installer_path }}"
+          - "{{ kube_node_role }}"
+          - "--server={{ kube_join_server }}"
+          - "--token={{ kube_join_token }}"
+      register: res
+      changed_when: res.rc not in [0, 1]
+      failed_when: res.rc not in [0, 1]

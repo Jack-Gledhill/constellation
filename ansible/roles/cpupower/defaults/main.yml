@@ -1,0 +1,8 @@
+---
+# performance: biased towards higher frequencies, draws more power
+# schedutil: scaling driver by scheduler, good balance of responsiveness and efficiency
+# powersave: favours lower frequencies, reduces power consumption
+# userspace: lets user-space tools set frequencies
+# ondemand: legancy scaling that jumps up quickly under load and steps back down
+# conservative: legacy scaling that ramps up/down more gradually than ondemand
+cpupower_governor: powersave

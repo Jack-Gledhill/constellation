@@ -1,0 +1,28 @@
+---
+- name: Install cpupower and configure CPU frequency governor
+  block:
+    - name: Fail if governor is invalid
+      ansible.builtin.fail:
+        msg: "cpupower_governor must be one of {{ cpupower_valid_governors | ansible.builtin.join(', ') }}"
+      when: cpupower_governor not in cpupower_valid_governors
+
+    - name: Install cpupower
+      ansible.builtin.apt:
+        name: linux-cpupower
+        state: present
+        update_cache: true
+
+    - name: Create .service file for cpupower
+      ansible.builtin.template:
+        src: templates/cpupower.service.j2
+        dest: "{{ cpupower_systemd_service_path }}"
+        owner: root
+        group: root
+        mode: "u=rwx,g=rx,o=rx"
+
+    - name: Enable systemd service
+      ansible.builtin.systemd_service:
+        name: cpupower
+        daemon_reload: true
+        enabled: true
+        state: started

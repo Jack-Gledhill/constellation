@@ -1,0 +1,14 @@
+---
+- name: Remove ssmtp configuration and uninstall package
+  block:
+    - name: Delete configuration file
+      ansible.builtin.file:
+        path: "{{ ssmtp_config_path }}"
+        state: absent
+
+    - name: Uninstall ssmtp packages
+      ansible.builtin.apt:
+        name:
+          - mailutils
+          - ssmtp
+        state: absent

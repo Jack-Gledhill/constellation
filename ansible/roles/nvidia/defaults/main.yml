@@ -1,12 +1,8 @@
 ---
-nvidia:
-  drivers:
-    install: false
-    version: 580.178.04
-    installer_args:
-      - --dkms # replace with --no-kernel-modules on LXCs
-  container_toolkit:
-    install: false
-    version: 1.20.1
-    runtime: containerd # or 'docker'
-    rootless: false # set to true for LXCs
+nvidia_drivers_version: "" # provide a version number to install drivers
+nvidia_drivers_installer_args:
+  - --dkms # replace with --no-kernel-modules on LXCs
+
+nvidia_container_toolkit_version: "" # provide a version number to install container toolkit
+nvidia_container_toolkit_runtime: containerd # or 'docker'
+nvidia_container_toolkit_rootless: false # set to true for LXCs

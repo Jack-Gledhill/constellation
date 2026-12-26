@@ -1,0 +1,14 @@
+---
+kube_k3s_dir: /etc/rancher/k3s
+kube_k3s_installer_path: /tmp/k3s.sh
+kube_k3s_uninstaller_path: /usr/local/bin/k3s-agent-uninstall.sh
+
+kube_kubeconfig_path: "{{ [kube_k3s_dir, 'k3s.yaml'] | ansible.builtin.path_join }}"
+
+kube_node_config_path: "{{ [kube_k3s_dir, 'config.yaml'] | ansible.builtin.path_join }}"
+kube_node_name: "{{ inventory_hostname_short }}"
+
+kube_cluster_encrypt_secrets: true
+kube_cluster_kubeconfig_mode: "0644"
+kube_cluster_flannel_backend: wireguard-native
+kube_cluster_etcd_expose_metrics: true

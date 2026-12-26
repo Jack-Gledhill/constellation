@@ -1,0 +1,33 @@
+---
+argument_specs:
+  main:
+    short_description: Installs cpupower and sets the CPU frequency governor via a systemd script
+    description: |-
+      This role installs the linux-cpupower apt package and uses it control the host's CPU frequency governor.
+      The governor is set at boot via a systemd file, which is managed by this role.
+      You should only use this role on a bare metal host, as running it on LXCs and VMs can cause unexpected behaviour.
+    author:
+      - Jack Gledhill
+    options:
+      cpupower_governor:
+        type: str
+        required: true
+        default: powersave
+        choices:
+          - performance
+          - schedutil
+          - powersave
+          - userspace
+          - ondemand
+          - conservative
+        description: |-
+          Determines the CPU frequency governor the host should use.
+          This defaults to `powersave`, which is the most energy-efficient choice for systems that spend most of their time idling.
+          Your system may not support all governors, so check your distro's documentation.
+
+  uninstall:
+    short_description: Uninstalls cpupower and removes systemd service
+    description: |-
+      Use this entrypoint to uninstall cpupower and remove the systemd service it added.
+    author:
+      - Jack Gledhill

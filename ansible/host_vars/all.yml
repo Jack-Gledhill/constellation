@@ -1,23 +1,21 @@
 ---
 ansible_become: true
 
-ssmtp:
-  smtp_address: smtp.purelymail.com:587
-  smtp_username: noreply@starsystem.dev
-  smtp_password: "" # TODO
-  from_address: noreply@starsystem.dev
-  from_domain: starsystem.dev
+acme_notifications_enabled: true
+acme_notifications_from: noreply@starsystem.dev
+acme_notifications_to: admin@starsystem.dev
+acme_accounts:
+  - server: letsencrypt
+    email: admin@starsystem.dev
 
-apt:
-  unattended_upgrades:
-    mail:
-      address: admin@starsystem.dev
-      when: only-on-error
+apt_unattended_upgrades_mail_address: admin@starsystem.dev
+apt_unattended_upgrades_mail_when: only-on-error
 
-sshd:
-  install: true
-  address_family: inet
+ssmtp_smtp_address: smtp.purelymail.com:587
+ssmtp_smtp_username: noreply@starsystem.dev
+ssmtp_smtp_password: "" # TODO
+ssmtp_from_address: noreply@starsystem.dev
+ssmtp_from_domain: starsystem.dev
 
-  authentication:
-    allow_password: no
-    permit_root_login: prohibit-password
+sshd_allow_password: "no"
+sshd_permit_root_login: prohibit-password

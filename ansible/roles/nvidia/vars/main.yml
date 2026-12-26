@@ -1,0 +1,4 @@
+---
+nvidia_valid_runtimes:
+  - containerd
+  - docker

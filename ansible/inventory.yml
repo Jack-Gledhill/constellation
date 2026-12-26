@@ -1,0 +1,29 @@
+pve:
+  hosts:
+    sagittarius:
+
+kube:
+  hosts:
+    kube1:
+
+postgres:
+  hosts:
+    postgres-sso:
+    postgres-grafana:
+    postgres-immich:
+    postgres-paperless:
+    postgres-grimoire:
+    postgres-jellyfin:
+    postgres-fileflows:
+    postgres-servarr:
+    postgres-splitpro:
+    postgres-sure:
+    postgres-open-webui:
+
+sftp:
+  hosts:
+    fs1: # User data
+
+webdav:
+  hosts:
+    fs2: # Goodnotes backups

@@ -1,8 +1,15 @@
 ---
 galaxy_info:
-  author: Jack-Gledhill
+  role_name: sshd
+  namespace: jack_gledhill
   description: Installs and configures sshd
+  author: Jack Gledhill
   license: GPL-3.0
-  min_ansible_version: 11.2.0
+  min_ansible_version: 2.18.3
   galaxy_tags:
     - sshd
+  platforms:
+    - name: Debian
+      versions:
+        - trixie
+        - bookworm

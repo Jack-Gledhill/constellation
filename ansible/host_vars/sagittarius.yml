@@ -1,0 +1,126 @@
+---
+ansible_user: root
+ansible_host: sagittarius.starsystem.dev
+ansible_port: 22
+
+cpupower_governor: powersave
+
+nvidia_drivers_version: 580.178.04
+nvidia_drivers_installer_args:
+  - --dkms
+
+hdparm_manage_config: true
+hdparm_devices:
+  - dev: /dev/sda
+    options:
+      - "spindown time = 60" # 5 minutes
+      - "apm = 64" # allows spindown and standby
+      - "keep_features_over_reset = on"
+  - dev: /dev/sdb
+    options:
+      - "spindown time = 60" # 5 minutes
+      - "apm = 64" # allows spindown and standby
+      - "keep_features_over_reset = on"
+  - dev: /dev/sdc
+    options:
+      - "spindown time = 60" # 5 minutes
+      - "apm = 64" # allows spindown and standby
+      - "keep_features_over_reset = on"
+  - dev: /dev/sdd
+    options:
+      - "spindown time = 60" # 5 minutes
+      - "apm = 64" # allows spindown and standby
+      - "keep_features_over_reset = on"
+  - dev: /dev/sde
+    options:
+      - "spindown time = 60" # 5 minutes
+      - "apm = 64" # allows spindown and standby
+      - "keep_features_over_reset = on"
+  - dev: /dev/sdf
+    options:
+      - "spindown time = 60" # 5 minutes
+      - "apm = 64" # allows spindown and standby
+      - "keep_features_over_reset = on"
+
+# Game and database server data will be kept in LXC subvolumes to ensure it's backed up by PBS
+zfs_datasets:
+  # Un-transcoded media and partial downloads
+  - path: storage-pool/media/downloads
+    properties:
+      recordsize: 1M
+      compression: lz4
+      atime: "off"
+      xattr: sa
+      exec: "off"
+      sync: disabled
+      sharenfs: "rw=@10.30.0.0/24,no_subtree_check,all_squash,anonuid=65534,anongid=65534"
+  # Transcoded movie library
+  - path: storage-pool/media/movies
+    properties:
+      recordsize: 1M
+      compression: lz4
+      atime: "off"
+      xattr: sa
+      exec: "off"
+      sync: standard
+      sharenfs: "rw=@10.30.0.0/24,sync,no_subtree_check,all_squash,anonuid=65534,anongid=65534"
+  # Transcoded TV show library
+  - path: storage-pool/media/shows
+    properties:
+      recordsize: 1M
+      compression: lz4
+      atime: "off"
+      xattr: sa
+      exec: "off"
+      sync: standard
+      sharenfs: "rw=@10.30.0.0/24,sync,no_subtree_check,all_squash,anonuid=65534,anongid=65534"
+  # Transcoded music files
+  - path: storage-pool/media/music
+    properties:
+      recordsize: 128k
+      compression: lz4
+      atime: "off"
+      xattr: sa
+      exec: "off"
+      sync: standard
+      sharenfs: "rw=@10.30.0.0/24,sync,no_subtree_check,all_squash,anonuid=65534,anongid=65534"
+  # Immich photo/video libraries
+  - path: storage-pool/media/immich
+    properties:
+      recordsize: 512k
+      compression: lz4
+      atime: "off"
+      xattr: sa
+      exec: "off"
+      sync: standard
+      sharenfs: "rw=@10.30.0.0/24,sync,no_subtree_check,all_squash,anonuid=65534,anongid=65534"
+  # Paperless documents
+  - path: storage-pool/media/paperless
+    properties:
+      recordsize: 128k
+      compression: lz4
+      atime: "off"
+      xattr: sa
+      exec: "off"
+      sync: standard
+      sharenfs: "rw=@10.30.0.0/24,sync,no_subtree_check,all_squash,anonuid=65534,anongid=65534"
+  # Grimoire documents
+  - path: storage-pool/media/grimoire
+    properties:
+      recordsize: 128k
+      compression: lz4
+      atime: "off"
+      xattr: sa
+      exec: "off"
+      sync: standard
+      sharenfs: "rw=@10.30.0.0/24,sync,no_subtree_check,all_squash,anonuid=65534,anongid=65534"
+  # App configs and small uploads
+  - path: storage-pool/apps/kubernetes
+    properties:
+      recordsize: 128k
+      compression: lz4
+      atime: "off"
+      xattr: sa
+      exec: "off"
+      sync: standard
+      sharenfs: "rw=@10.30.0.0/24,sync,no_subtree_check,all_squash,anonuid=65534,anongid=65534"

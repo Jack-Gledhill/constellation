@@ -1,0 +1,55 @@
+---
+- name: Bootstrap cluster with ArgoCD and External Secrets
+  when: kube_node_init_cluster | bool and kube_node_role == 'server'
+  block:
+    - name: Create External Secrets namespace
+      kubernetes.core.k8s:
+        state: present
+        definition:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: external-secrets
+            labels:
+              pod-security.kubernetes.io/enforce: baseline
+              pod-security.kubernetes.io/audit: restricted
+              pod-security.kubernetes.io/warn: restricted
+
+    - name: Create Secret for Infisical credentials
+      kubernetes.core.k8s:
+        state: present
+        definition:
+          apiVersion: v1
+          kind: Secret
+          metadata:
+            name: infisical-credentials
+            namespace: external-secrets
+            labels:
+              app.kubernetes.io/name: external-secrets
+              app.kubernetes.io/managed-by: ansible
+              app.kubernetes.io/version: 2.10.0
+          stringData:
+            clientId: "{{ kube_bootstrap_infisical_client_id }}"
+            clientSecret: "{{ kube_bootstrap_infisical_client_secret }}"
+
+    - name: Create ArgoCD namespace
+      kubernetes.core.k8s:
+        api_version: v1
+        kind: Namespace
+        name: argocd
+        state: present
+
+    - name: Apply ArgoCD manifests
+      kubernetes.core.k8s:
+        src: https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+        namespace: argocd
+        apply: true
+        server_side_apply:
+          field_manager: ansible
+          force_conflicts: true
+        state: present
+
+    - name: Apply bootstrap manifests from git repository
+      kubernetes.core.k8s:
+        definition: "{{ lookup('kubernetes.core.kustomize', dir=kube_bootstrap_repository_path) }}"
+        state: present

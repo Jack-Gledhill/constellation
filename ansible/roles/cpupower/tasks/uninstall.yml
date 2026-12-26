@@ -1,0 +1,17 @@
+---
+- name: Uninstall cpupower and remove systemd service
+  block:
+    - name: Stop systemd service
+      ansible.builtin.systemd_service:
+        name: cpupower
+        state: stopped
+
+    - name: Delete systemd file
+      ansible.builtin.file:
+        path: "{{ cpupower_systemd_service_path }}"
+        state: absent
+
+    - name: Uninstall linux-cpupower package
+      ansible.builtin.apt:
+        name: linux-cpupower
+        state: absent

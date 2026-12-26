@@ -1,0 +1,45 @@
+---
+ansible_user: root
+ansible_host: postgres-servarr.starsystem.dev
+ansible_port: 22
+
+acme_certificates:
+  - domain: postgres-servarr.starsystem.dev
+    server: letsencrypt
+    key_length: ec-521
+    cloudflare_zone_id: "" # TODO
+    cloudflare_token: "" # TODO
+
+postgresql_version: 19
+postgresql_users:
+  - name: bazarr
+    password: "" # TODO
+    state: present
+  - name: lidarr
+    password: "" # TODO
+    state: present
+  - name: prowlarr
+    password: "" # TODO
+    state: present
+  - name: radarr
+    password: "" # TODO
+    state: present
+  - name: sonarr
+    password: "" # TODO
+    state: present
+postgresql_databases:
+  - name: bazarr
+    owner: bazarr
+    state: present
+  - name: lidarr
+    owner: lidarr
+    state: present
+  - name: prowlarr
+    owner: prowlarr
+    state: present
+  - name: radarr
+    owner: radarr
+    state: present
+  - name: sonarr
+    owner: sonarr
+    state: present

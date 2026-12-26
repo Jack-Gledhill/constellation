@@ -1,0 +1,27 @@
+---
+ansible_user: root
+ansible_host: postgres-sso.starsystem.dev
+ansible_port: 22
+
+acme_certificates:
+  - domain: postgres-sso.starsystem.dev
+    server: letsencrypt
+    key_length: ec-521
+    cloudflare_zone_id: "" # TODO
+    cloudflare_token: "" # TODO
+
+postgresql_version: 19
+postgresql_users:
+  - name: authelia
+    password: "" # TODO
+    state: present
+  - name: lldap
+    password: "" # TODO
+    state: present
+postgresql_databases:
+  - name: authelia
+    owner: authelia
+    state: present
+  - name: lldap
+    owner: lldap
+    state: present

@@ -1,0 +1,31 @@
+---
+ansible_user: root
+ansible_host: postgres-splitpro.starsystem.dev
+ansible_port: 22
+
+acme_certificates:
+  - domain: postgres-splitpro.starsystem.dev
+    server: letsencrypt
+    key_length: ec-521
+    cloudflare_zone_id: "" # TODO
+    cloudflare_token: "" # TODO
+
+postgresql_version: 19
+postgresql_pg_cron_install: true
+postgresql_pg_cron_database: splitpro
+postgresql_pg_cron_grant_users:
+  - database: splitpro
+    user: splitpro
+postgresql_database_extensions:
+  - database: splitpro
+    extension: pg_cron
+postgresql_shared_preload_libraries:
+  - pg_cron
+postgresql_users:
+  - name: splitpro
+    password: "" # TODO
+    state: present
+postgresql_databases:
+  - name: splitpro
+    owner: splitpro
+    state: present

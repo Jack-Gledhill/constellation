@@ -1,35 +1,20 @@
 ---
-sssd:
-  install: true
-  configure_pam: true
-  configure_nss: true
-  domain_name: starsystem.dev
+sssd_domain_name: starsystem.dev
+sssd_ldap_uri: ldaps://ldap.starsystem.dev/
+sssd_ldap_search_base: dc=starsystem,dc=dev
+sssd_ldap_bind_dn: uid=sssd,ou=people
+sssd_ldap_bind_password: "" # TODO
 
-  ldap:
-    uri: ldaps://ldap.starsystem.dev/
-    search_base: dc=starsystem,dc=dev
-    bind_dn: uid=sssd,ou=people
-    bind_password: "" # TODO
-
-sshd:
-  use_pam: yes
-
-  authentication:
-    allow_password: yes
-
-  authorized_keys:
-    command: /usr/bin/sss_ssh_authorizedkeys
-
-  acls:
-    disallowed_groups:
-      - service_accounts
-
-  subsystems:
-    - name: sftp
-      command: internal-sftp
-      arguments: []
-
-  sftp_jails:
-    - group: sftp
-      command: internal-sftp
-      directory: /home
+sshd_use_pam: "yes"
+sshd_allow_password: "yes"
+sshd_authorized_keys_command: /usr/bin/sss_ssh_authorizedkeys
+sshd_disallowed_groups:
+  - service_accounts
+sshd_subsystems:
+  - name: sftp
+    command: internal-sftp
+    arguments: [ ]
+sshd_sftp_jails:
+  - group: sftp
+    command: internal-sftp
+    directory: /home

@@ -1,3 +1,25 @@
 ---
-- import_tasks: auto-upgrades.yml
-- import_tasks: unattended-upgrades.yml
+- name: Configure apt auto-upgrades
+  ansible.builtin.template:
+    src: templates/20auto-upgrades.j2
+    dest: "{{ apt_auto_upgrades_config_path }}"
+    owner: root
+    group: root
+    mode: "u=rw,g=r,o=r"
+
+- name: Install and configure unattended-upgrades package
+  when: apt_unattended_upgrades_install | bool
+  block:
+    - name: Install unattended-upgrades via apt
+      ansible.builtin.apt:
+        name: unattended-upgrades
+        state: present
+        update_cache: yes
+
+    - name: Configure unattended-upgrades
+      ansible.builtin.template:
+        src: templates/50unattended-upgrades.j2
+        dest: "{{ apt_unattended_upgrades_config_path }}"
+        owner: root
+        group: root
+        mode: "u=rw,g=r,o=r"

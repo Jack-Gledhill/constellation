@@ -1,0 +1,41 @@
+---
+- name: Configure acme.sh notifications
+  when: acme_notifications_enabled | bool
+  block:
+    - name: Fail if hook is not 'mail'
+      ansible.builtin.fail:
+        msg: only the 'mail' notifications hook is supported currently
+      when: acme_notifications_hook != 'mail'
+
+    - name: Fail if notification level is invalid
+      ansible.builtin.fail:
+        msg: acme_notifications_level must be 0-3
+      when: acme_notifications_level | int not in [0, 1, 2, 3]
+
+    - name: Fail if notification mode is invalid
+      ansible.builtin.fail:
+        msg: acme_notifications_mode must be 0 or 1
+      when: acme_notifications_mode | int not in [0, 1]
+
+    - name: Fail if notification binary is invalid
+      ansible.builtin.fail:
+        msg: "acme_notifications_binary must be one of {{ acme_valid_notification_binaries | ansible.builtin.join(', ') }}"
+      when: acme_notifications_binary not in acme_valid_notification_binaries
+
+    - name: Set acme.sh notification config
+      ansible.builtin.command:
+        chdir: "{{ acme_install_dir }}"
+        argv:
+          - "MAIL_FROM={{ acme_notifications_from }}"
+          - "MAIL_TO={{ acme_notifications_to }}"
+          - "MAIL_BIN={{ acme_notifications_binary }}"
+          - ./acme.sh
+          - --set-notify
+          - "--notify-hook={{ acme_notifications_hook }}"
+          - "--notify-level={{ acme_notifications_level | int }}"
+          - "--notify-mode={{ acme_notifications_mode | int }}"
+          - "--notify-source={{ acme_notifications_source }}"
+      become: true
+      become_method: su
+      become_user: "{{ acme_user }}"
+      become_flags: "-s /bin/bash"

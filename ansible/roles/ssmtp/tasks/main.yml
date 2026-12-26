@@ -1,6 +1,5 @@
 ---
 - name: Install and configure ssmtp
-
   block:
     - name: Install mailutils and ssmtp
       ansible.builtin.apt:
@@ -14,7 +13,7 @@
     - name: Configure ssmtp
       ansible.builtin.template:
         src: templates/ssmtp.conf.j2
-        dest: /etc/ssmtp/ssmtp.conf
+        dest: "{{ ssmtp_config_path }}"
         owner: root
         group: mail
-        mode: "0640" # U:RW, G:R, O:N
+        mode: "u=rw,g=r,o="

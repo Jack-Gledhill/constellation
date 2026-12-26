@@ -1,0 +1,26 @@
+---
+- import_tasks: _download.yml
+
+- name: Initialise a new Kubernetes cluster
+  when: kube_node_init_cluster | bool and kube_node_role == 'server'
+  block:
+    - ansible.builtin.set_fact:
+        cluster_token: "{{ lookup('ansible.builtin.password', '/dev/null', chars=['ascii_lowercase', 'digits'], length=16) }}"
+
+    - name: Setup node as a new cluster member
+      ansible.builtin.command:
+        argv:
+          - "{{ kube_k3s_installer_path }}"
+          - server
+          - --cluster-init
+          - "--token={{ cluster_token }}"
+      register: res
+      changed_when: res.rc not in [0, 1]
+      failed_when: res.rc not in [0, 1]
+
+    - name: Output the join variables to be used by cluster members
+      ansible.builtin.debug:
+        msg:
+          - "Node {{ kube_node_name }} is now the sole member of a new Kubernetes cluster. To join other nodes to this cluster, set the following variables and run the 'join' entrypoint:"
+          - "kube_join_server: https://{{ ansible_fqdn }}:6443"
+          - "kube_join_token: {{ cluster_token }}"

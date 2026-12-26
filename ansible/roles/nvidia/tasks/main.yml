@@ -1,3 +1,88 @@
 ---
-- import_tasks: drivers.yml
-- import_tasks: container_toolkit.yml
+- name: Install NVIDIA proprietary drivers
+  when: nvidia_drivers_version != ""
+  block:
+    - ansible.builtin.set_fact:
+        installer_arch: Linux-x86_64
+      when: ansible_architecture in ["x86_64", "amd64"]
+
+    - ansible.builtin.set_fact:
+        installer_arch: aarch64
+      when: ansible_architecture in ["aarch64", "arm64"]
+
+    - ansible.builtin.set_fact:
+        installer_filename: NVIDIA-{{ installer_arch }}-{{ nvidia_drivers_version }}.run
+
+    - name: Download driver installer
+      ansible.builtin.get_url:
+        url: https://uk.download.nvidia.com/XFree86/{{ installer_arch }}/{{ nvidia_drivers_version }}/{{ installer_filename }}
+        dest: /tmp/{{ installer_filename }}
+        owner: root
+        group: root
+        mode: "u=rwx,g=,o="
+
+    - name: Run driver installer
+      ansible.builtin.command: /tmp/{{ installer_filename }} --ui=none {{ nvidia_drivers_installer_args | join(' ') }}
+      register: installer
+      failed_when: installer.rc != 0
+
+    - name: Enable NVIDIA persistence mode
+      ansible.builtin.systemd_service:
+        name: nvidia-persistenced
+        enabled: true
+        state: started
+
+- name: Install NVIDIA Container Toolkit
+  when: nvidia_container_toolkit_version != ""
+  block:
+    - name: Fail if runtime is invalid
+      ansible.builtin.fail:
+        msg: "nvidia_container_toolkit_runtime must be one of {{ nvidia_valid_runtimes | ansible.builtin.join(', ') }}"
+      when: nvidia_container_toolkit_runtime not in nvidia_valid_runtimes
+
+    - ansible.builtin.set_fact:
+        repo_arch: amd64
+      when: ansible_architecture in ["x86_64", "amd64"]
+
+    - ansible.builtin.set_fact:
+        repo_arch: arm64
+      when: ansible_architecture in ["aarch64", "arm64"]
+
+    - name: Install Container Toolkit dependencies
+      ansible.builtin.apt:
+        name:
+          - gnupg2
+          - ca-certificates
+        state: present
+        update_cache: yes
+
+    - name: Setup Container Toolkit repository
+      ansible.builtin.deb822_repository:
+        name: nvidia
+        types: deb
+        uris: https://nvidia.github.io/libnvidia-container/stable/deb/{{ repo_arch }}
+        suites: /
+        signed_by: https://nvidia.github.io/libnvidia-container/gpgkey
+        state: present
+
+    - name: Install Container Toolkit
+      ansible.builtin.apt:
+        name:
+          - nvidia-container-toolkit={{ nvidia_container_toolkit_version }}
+          - nvidia-container-toolkit-base={{ nvidia_container_toolkit_version }}
+          - libnvidia-container-tools={{ nvidia_container_toolkit_version }}
+          - libnvidia-container1={{ nvidia_container_toolkit_version }}
+        state: present
+        update_cache: yes
+
+    - name: Disable CGroups for Container Toolkit
+      ansible.builtin.command: nvidia-ctk config --set nvidia-container-cli.no-cgroups --in-place
+      register: disable_cgroups
+      failed_when: disable_cgroups.rc != 0
+      when: nvidia_container_toolkit_rootless
+
+    - name: Set Container Toolkit runtime
+      ansible.builtin.command: nvidia-ctk runtime configure --runtime={{ nvidia_container_toolkit_runtime }}
+      register: set_runtime
+      failed_when: set_runtime.rc != 0
+      notify: Restart {{ nvidia_container_toolkit_runtime }}

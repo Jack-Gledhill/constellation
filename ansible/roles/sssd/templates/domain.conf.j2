@@ -1,6 +1,6 @@
-# /etc/sssd/conf.d/{{ sssd.domain_name }}.conf
+# /etc/sssd/conf.d/{{ sssd_domain_name }}.conf
 
-[domain/{{ sssd.domain_name }}]
+[domain/{{ sssd_domain_name }}]
 id_provider = ldap
 auth_provider = ldap
 chpass_provider = ldap
@@ -9,20 +9,20 @@ access_provider = permit
 enumerate = True
 cache_credentials = True
 
-fallback_homedir = {{ sssd.default_home_directory }}
-default_shell = {{ sssd.default_shell }}
+fallback_homedir = {{ sssd_default_home_directory }}
+default_shell = {{ sssd_default_shell }}
 
-ldap_uri = {{ sssd.ldap.uri }}
+ldap_uri = {{ sssd_ldap_uri }}
 ldap_schema = rfc2307bis
-ldap_search_base = {{ sssd.ldap.search_base }}
+ldap_search_base = {{ sssd_ldap_search_base }}
 
-ldap_default_bind_dn = {{ sssd.ldap.bind_dn }},{{ sssd.ldap.search_base }}
-ldap_default_authtok = {{ sssd.ldap.bind_password }}
+ldap_default_bind_dn = {{ sssd_ldap_bind_dn }},{{ sssd_ldap_search_base }}
+ldap_default_authtok = {{ sssd_ldap_bind_password }}
 
-ldap_tls_cacert = {{ sssd.ldap.ca_cert }}
+ldap_tls_cacert = {{ sssd_ldap_ca_cert }}
 ldap_tls_reqcert = demand
 
-ldap_user_search_base = ou=people,{{ sssd.ldap.search_base }}?subtree?(uidNumber=*)
+ldap_user_search_base = ou=people,{{ sssd_ldap_search_base }}?subtree?(uidNumber=*)
 ldap_user_object_class = posixAccount
 ldap_user_name = uid
 ldap_user_gecos = cn
@@ -32,7 +32,7 @@ ldap_user_home_directory = homeDirectory
 ldap_user_shell = unixShell
 ldap_user_ssh_public_key = sshPublicKey
 
-ldap_group_search_base = ou=groups,{{ sssd.ldap.search_base }}?subtree?(gidNumber=*)
+ldap_group_search_base = ou=groups,{{ sssd_ldap_search_base }}?subtree?(gidNumber=*)
 ldap_group_object_class = groupOfUniqueNames
 ldap_group_name = cn
 ldap_group_gid_number = gidNumber

@@ -1,0 +1,17 @@
+---
+- name: Uninstall powertop and remove auto-tune service
+  block:
+    - name: Stop systemd service
+      ansible.builtin.systemd_service:
+        name: powertop
+        state: stopped
+
+    - name: Delete systemd service
+      ansible.builtin.file:
+        path: "{{ powertop_systemd_path }}"
+        state: absent
+
+    - name: Uninstall powertop package
+      ansible.builtin.apt:
+        name: powertop
+        state: absent

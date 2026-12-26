@@ -1,0 +1,16 @@
+---
+- name: Uninstall k3s and leave the cluster
+  block:
+    - name: Check if uninstaller file exists
+      ansible.builtin.stat:
+        path: "{{ kube_k3s_uninstaller_path }}"
+      register: uninstaller_stat
+
+    - name: Fail if server is invalid
+      ansible.builtin.fail:
+        msg: Uninstaller script does not exist on the host
+      when: not uninstaller_stat.stat.exists
+
+    - name: Run uninstaller script
+      ansible.builtin.command:
+        cmd: "{{ kube_k3s_uninstaller_path }}"

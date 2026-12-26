@@ -1,0 +1,8 @@
+---
+- name: Setup SFTP file server
+  hosts: sftp
+  tasks:
+    - import_role: ssmtp
+    - import_role: apt
+    - import_role: sssd
+    - import_role: sshd

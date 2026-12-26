@@ -1,0 +1,17 @@
+---
+- name: Delete configuration files
+  block:
+    - name: Delete auto-upgrades config
+      ansible.builtin.file:
+        path: "{{ apt_auto_upgrades_config_path }}"
+        state: absent
+
+    - name: Delete unattended-upgrades config
+      ansible.builtin.file:
+        path: "{{ apt_unattended_upgrades_config_path }}"
+        state: absent
+
+- name: Uninstall unattended-upgrades
+  ansible.builtin.apt:
+    name: unattended-upgrades
+    state: absent

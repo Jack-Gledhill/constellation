@@ -1,0 +1,31 @@
+---
+- name: Install and configure k3s
+  block:
+    - name: Creates k3s directory if needed
+      ansible.builtin.file:
+        path: "{{ kube_k3s_dir }}"
+        owner: root
+        group: root
+        mode: "u=rwx,g=rx,o=rx"
+        state: directory
+
+    - name: Export kubeconfig on login
+      ansible.builtin.lineinfile:
+        line: "export KUBECONFIG={{ kube_kubeconfig_path }}"
+        path: /etc/profile
+        state: present
+
+    - name: Upload config file
+      ansible.builtin.template:
+        src: templates/config.yml.j2
+        dest: "{{ kube_node_config_path }}"
+        force: true
+        owner: root
+        group: root
+        mode: "u=rw,g=r,o=r"
+
+    - name: Download k3s installation script
+      ansible.builtin.get_url:
+        url: https://get.k3s.io
+        dest: "{{ kube_k3s_installer_path }}"
+        mode: "u=rwx,g=,o="

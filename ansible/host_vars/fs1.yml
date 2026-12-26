@@ -1,0 +1,4 @@
+---
+ansible_user: root
+ansible_host: fs1.starsystem.dev
+ansible_port: 22

@@ -1,0 +1,13 @@
+# /etc/systemd/system/cpupower.service
+[Unit]
+Description=Set CPU governor
+After=sysinit.target local-fs.target
+ConditionPathExists=/usr/bin/cpupower
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/cpupower frequency-set -g {{ cpupower_governor }}
+
+[Install]
+WantedBy=multi-user.target

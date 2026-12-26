@@ -1,0 +1,28 @@
+---
+ansible_user: root
+ansible_host: postgres-immich.starsystem.dev
+ansible_port: 22
+
+acme_certificates:
+  - domain: postgres-immich.starsystem.dev
+    server: letsencrypt
+    key_length: ec-521
+    cloudflare_zone_id: "" # TODO
+    cloudflare_token: "" # TODO
+
+postgresql_version: 19
+postgresql_vchord_install: true
+postgresql_shared_preload_libraries:
+  - vchord.so
+postgresql_users:
+  - name: immich
+    password: "" # TODO
+    role_attr_flags: SUPERUSER
+    state: present
+postgresql_databases:
+  - name: immich
+    owner: immich
+    state: present
+postgresql_database_extensions:
+  - database: immich
+    extension: vchord

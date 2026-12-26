@@ -1,7 +1,5 @@
 ---
 - name: Install and configure sshd
-  when: sshd.install
-
   block:
     - name: Install OpenSSH server
       ansible.builtin.apt:
@@ -15,5 +13,14 @@
         dest: /etc/ssh/sshd_config
         owner: root
         group: root
-        mode: "0644" # U:RW, G:R, O:R
+        mode: "u=rw,g=r,o=r"
+        validate: /usr/sbin/sshd -t -f %s
       notify: Restart sshd
+
+- name: Configure login messages
+  ansible.builtin.copy:
+    src: files/00_login_msg.sh
+    dest: /etc/profile.d/00_login_msg.sh
+    owner: root
+    group: root
+    mode: "u=rwx,g=rx,o=rx"

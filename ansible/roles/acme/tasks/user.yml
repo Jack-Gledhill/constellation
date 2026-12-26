@@ -1,0 +1,43 @@
+---
+- name: Setup acme.sh service user
+  block:
+    - name: Fail if acme_user is root
+      ansible.builtin.fail:
+        msg: acme_user cannot be root
+      when: acme_user == 'root'
+
+    - name: Create service user
+      ansible.builtin.user:
+        name: "{{ acme_user }}"
+        group: "{{ acme_user_group }}"
+        comment: acme.sh certificate manager
+        shell: /sbin/nologin
+        home: "{{ acme_install_dir }}"
+        create_home: true
+        local: true
+        system: true
+        state: present
+
+    - name: Create config directory
+      ansible.builtin.file:
+        path: "{{ acme_config_dir }}"
+        owner: "{{ acme_user }}"
+        group: "{{ acme_user_group }}"
+        mode: "u=rwx,g=,o="
+        state: directory
+
+    - name: Create certificates directory
+      ansible.builtin.file:
+        path: "{{ acme_certs_dir }}"
+        owner: "{{ acme_user }}"
+        group: "{{ acme_user_group }}"
+        mode: "u=rw,g=r,o=r"
+        state: directory
+
+    - name: Create log file
+      ansible.builtin.file:
+        path: "{{ acme_log_path }}"
+        owner: "{{ acme_user }}"
+        group: "{{ acme_user_group }}"
+        mode: "u=rw,g=r,o=r"
+        state: file

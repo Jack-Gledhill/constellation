@@ -1,0 +1,11 @@
+---
+sshd_address_family: any # use inet for IPv4 only or inet6 for IPv6 only
+sshd_listen_address: 0.0.0.0
+sshd_port: 22
+sshd_log_level: ERROR # can also be 'QUIET', 'FATAL', 'ERROR', 'INFO', 'VERBOSE' or 'DEBUG'
+
+sshd_authorized_keys_command_user: nobody
+sshd_authorized_keys_file: .ssh/authorized_keys .ssh/authorized_keys2
+
+sshd_allow_keyboard_interactive: "no"
+sshd_permit_empty_passwords: "no"

@@ -1,0 +1,21 @@
+---
+ansible_user: root
+ansible_host: postgres-sure.starsystem.dev
+ansible_port: 22
+
+acme_certificates:
+  - domain: postgres-sure.starsystem.dev
+    server: letsencrypt
+    key_length: ec-521
+    cloudflare_zone_id: "" # TODO
+    cloudflare_token: "" # TODO
+
+postgresql_version: 19
+postgresql_users:
+  - name: sure
+    password: "" # TODO
+    state: present
+postgresql_databases:
+  - name: sure
+    owner: sure
+    state: present

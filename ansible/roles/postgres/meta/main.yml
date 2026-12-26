@@ -1,0 +1,22 @@
+---
+galaxy_info:
+  role_name: postgres
+  namespace: jack_gledhill
+  description: Installs PostgreSQL and optionally several extensions
+  author: Jack Gledhill
+  license: GPL-3.0
+  min_ansible_version: 2.18.3
+  galaxy_tags:
+    - postgresql
+    - pg_cron
+    - vchord
+  platforms:
+    - name: Debian
+      versions:
+        - trixie
+        - bookworm
+dependencies:
+  - role: geerlingguy.postgresql
+    version: ">=4.3.0"
+collections:
+  - community.postgresql

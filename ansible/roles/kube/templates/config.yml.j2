@@ -1,0 +1,20 @@
+# /etc/rancher/k3s/config.yaml
+
+node-name: {{ kube_node_name }}
+node-label: {{ kube_node_labels | list }}
+node-taint: {{ kube_node_taints | list }}
+
+disable: {{ kube_cluster_disable | list }}
+disable-cloud-controller: {{ kube_cluster_disable_cloud_controller | bool }}
+
+secrets-encryption: {{ kube_cluster_encrypt_secrets | bool }}
+write-kubeconfig-mode: {{ kube_cluster_kubeconfig_mode }}
+
+cluster-domain: {{ kube_cluster_domain }}
+tls-san: {{ kube_cluster_tls_san | list }}
+cluster-cidr: {{ kube_cluster_pod_cidr }}
+service-cidr: {{ kube_cluster_service_cidr }}
+cluster-dns: {{ kube_cluster_dns_ip }}
+flannel-backend: {{ kube_cluster_flannel_backend }}
+
+etcd-expose-metrics: {{ kube_cluster_etcd_expose_metrics | bool }}

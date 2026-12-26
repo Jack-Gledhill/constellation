@@ -1,0 +1,21 @@
+---
+acme_notifications_enabled: false
+acme_notifications_from: "" # only needed when using sendmail
+acme_notifications_to: ""
+# 0: no notifications
+# 1: only on error
+# 2: on error or successful renew
+# 3: on error or cert is skipped/renewed
+acme_notifications_level: 1
+acme_notifications_binary: ssmtp
+
+acme_accounts: [ ]
+# - server: letsencrypt
+#   email: admin@example.com
+
+acme_certificates: [ ]
+# - domain: example.com
+#   server: letsencrypt
+#   key_length: ec-521
+#   cloudflare_zone_id: ""
+#   cloudflare_token: ""
