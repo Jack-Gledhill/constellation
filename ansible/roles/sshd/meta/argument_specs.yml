@@ -3,9 +3,9 @@ argument_specs:
   main:
     short_description: Configures SSHD for local/domain users and sets up SFTP jails
     description: |-
-      This role configures SSHD with the given security settings.
-      SSHD can be configured to support SSSD, and to setup SFTP jails.
-      An MOTD login script defined inside the role is also added to the remote and should be called when a user connects.
+      This role configures SSHD with the given security settings. SSHD can be configured to support SSSD, and to setup
+      SFTP jails. An MOTD login script defined inside the role is also added to the remote and should be called when a
+      user connects.
     author:
       - Jack Gledhill
     options:
@@ -17,8 +17,8 @@ argument_specs:
           - "yes"
           - "no"
         description: |-
-          If 'yes', local and domain users can login over SSH with their password.
-          Otherwise, another authentication method must be used.
+          If 'yes', local and domain users can login over SSH with their password. Otherwise, another authentication
+          method must be used.
       sshd_permit_root_login:
         type: str
         required: false
@@ -38,34 +38,34 @@ argument_specs:
           - "yes"
           - "no"
         description: |-
-          If 'yes', users can authenticate using an SSH private key tied to their account.
-          When using an SSSD domain, you should configure `sshd_authorized_keys_command` to pull domain users' keys from the domain controller.
+          If 'yes', users can authenticate using an SSH private key tied to their account. When using an SSSD domain,
+          you should configure `sshd_authorized_keys_command` to pull domain users' keys from the domain controller.
       sshd_allowed_users:
         type: list
         elements: str
         required: false
-        default: [ ]
+        default: []
         description: |-
           A list of local and domain users which are explicitly allowed to login over SSH.
       sshd_allowed_groups:
         type: list
         elements: str
         required: false
-        default: [ ]
+        default: []
         description: |-
           A list of local and domain groups which are explicitly allowed to login over SSH.
       sshd_disallowed_users:
         type: list
         elements: str
         required: false
-        default: [ ]
+        default: []
         description: |-
           A list of local and domain users which are explicitly not allowed to login over SSH.
       sshd_disallowed_groups:
         type: list
         elements: str
         required: false
-        default: [ ]
+        default: []
         description: |-
           A list of local and domain groups which are explicitly not allowed to login over SSH.
       sshd_use_pam:
@@ -76,22 +76,23 @@ argument_specs:
           - "yes"
           - "no"
         description: |-
-          When 'yes', sshd will use PAM as a source of truth for users and groups.
-          This should be set to 'yes' when using SSSD with a domain.
+          When 'yes', sshd will use PAM as a source of truth for users and groups. This should be set to 'yes' when
+          using SSSD with a domain.
       sshd_authorized_keys_command:
         type: str
         required: false
         description: |-
-          When set, sshd uses the output of a command to fetch a user's authorised SSH keys.
-          This should be set to `/usr/bin/sss_ssh_authorizedkeys` when using an SSSD domain.
-          By default, this command is ran as the 'nobody' user.
+          When set, sshd uses the output of a command to fetch a user's authorised SSH keys. This should be set to
+          `/usr/bin/sss_ssh_authorizedkeys` when using an SSSD domain. By default, this command is ran as the 'nobody'
+          user.
       sshd_subsystems:
         type: list
         elements: dict
         required: false
-        default: [ ]
+        default: []
         description: |-
-          A list of predefined commands/services which SSH clients can call by name without having to guess arguments of file paths.
+          A list of predefined commands/services which SSH clients can call by name without having to guess arguments of
+          file paths.
         options:
           name:
             type: str
@@ -107,14 +108,14 @@ argument_specs:
             type: list
             elements: str
             required: false
-            default: [ ]
+            default: []
             description: |-
               A list of arguments to pass to the command when this subsystem is called.
       sshd_sftp_jails:
         type: list
         elements: dict
         required: false
-        default: [ ]
+        default: []
         description: |-
           A list of SFTP jails to be created for users in specific groups.
         options:
@@ -127,11 +128,11 @@ argument_specs:
             type: str
             required: true
             description: |-
-              The command that will replace the user's shell when they login.
-              For SFTP, this should be the name of a subsystem that runs the OpenSSH internal-sftp command.
+              The command that will replace the user's shell when they login. For SFTP, this should be the name of a
+              subsystem that runs the OpenSSH internal-sftp command.
           directory:
             type: str
             required: true
             description: |-
-              The root directory that users will be locked to.
-              For SFTP, this should be /home to prevent users from accessing directories outside their home directory.
+              The root directory that users will be locked to. For SFTP, this should be /home to prevent users from
+              accessing directories outside their home directory.

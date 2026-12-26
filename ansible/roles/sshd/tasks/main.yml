@@ -5,7 +5,7 @@
       ansible.builtin.apt:
         name: openssh-server
         state: present
-        update_cache: yes
+        update_cache: true
 
     - name: Configure sshd
       ansible.builtin.template:

@@ -3,8 +3,8 @@ argument_specs:
   main:
     short_description: Install powertop and setup auto-tuning
     description: |-
-      This role installs the powertop package using apt.
-      A systemd service is created and enabled that runs powertop --auto-tune at boot.
+      This role installs the powertop package using apt. A systemd service is created and enabled that runs powertop
+      --auto-tune at boot.
     author:
       - Jack Gledhill
 

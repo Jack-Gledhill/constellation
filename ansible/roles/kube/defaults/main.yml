@@ -4,18 +4,18 @@ kube_join_token: "" # You should use Ansible Vault to encrypt this password
 
 kube_node_init_cluster: false # When true, this node inits a new cluster
 kube_node_role: server # or 'agent'
-kube_node_labels: [ ]
-kube_node_taints: [ ]
+kube_node_labels: []
+kube_node_taints: []
 
 kube_cluster_domain: cluster.local
-kube_cluster_tls_san: [ ]
+kube_cluster_tls_san: []
 
 kube_cluster_service_cidr: 10.43.0.0/16
 kube_cluster_pod_cidr: 10.42.0.0/16
 kube_cluster_dns_ip: 10.43.0.10
 
 kube_cluster_disable_cloud_controller: false
-kube_cluster_disable: [ ]
+kube_cluster_disable: []
 #  - traefik
 #  - local-storage
 #  - servicelb

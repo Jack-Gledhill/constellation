@@ -11,14 +11,14 @@ argument_specs:
         type: str
         required: true
         description: |-
-          This is the address of the upstream SMTP server to send emails via.
-          It should be in the format of `<host>:<port>`, do not include the protocol.
+          This is the address of the upstream SMTP server to send emails via. It should be in the format of
+          `<host>:<port>`, do not include the protocol.
       ssmtp_smtp_username:
         type: str
         required: true
         description: |-
-          Username used to authenticate to the SMTP server.
-          Depending on your SMTP provider, this may or may not be the same as the sender email address.
+          Username used to authenticate to the SMTP server. Depending on your SMTP provider, this may or may not be the
+          same as the sender email address.
       ssmtp_smtp_password:
         type: str
         required: true
@@ -28,15 +28,14 @@ argument_specs:
         type: str
         required: true
         description: |-
-          The email address to send emails from.
-          You should make sure this address belongs to the user you're authenticating to the SMTP server as.
+          The email address to send emails from. You should make sure this address belongs to the user you're
+          authenticating to the SMTP server as.
       ssmtp_from_domain:
         type: str
         required: true
         description: |-
-          The FQDN that emails are being sent from.
-          This value is used to rewrite the domain component of local sender addresses.
-          For example, the `root` user's address would appear as `root@<ssmtp_from_domain>`.
+          The FQDN that emails are being sent from. This value is used to rewrite the domain component of local sender
+          addresses. For example, the `root` user's address would appear as `root@<ssmtp_from_domain>`.
 
   uninstall:
     short_description: Uninstalls ssmtp and removes the configuration file

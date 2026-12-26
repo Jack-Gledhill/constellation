@@ -13,7 +13,7 @@ sshd_disallowed_groups:
 sshd_subsystems:
   - name: sftp
     command: internal-sftp
-    arguments: [ ]
+    arguments: []
 sshd_sftp_jails:
   - group: sftp
     command: internal-sftp

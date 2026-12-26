@@ -1,5 +1,6 @@
 ---
-- import_role: geerlingguy.postgresql
+- ansible.builtin.import_role:
+    name: geerlingguy.postgresql
 
 - name: Install pg_cron extension
   when: postgresql_pg_cron_install | bool
@@ -56,14 +57,14 @@
     - name: Configure shared_preload_libraries
       ansible.builtin.import_role:
         name: geerlingguy.postgresql
-        vars:
-          postgresql_global_config_options:
-            - option: shared_preload_libraries
-              value: "{{ postgresql_shared_preload_libraries | ansible.builtin.join(', ') }}"
-            - option: cron.database_name
-              value: "{{ postgresql_pg_cron_database }}"
-            - option: cron.timezone
-              value: "{{ postgresql_pg_cron_timezone }}"
+      vars:
+        postgresql_global_config_options:
+          - option: shared_preload_libraries
+            value: "{{ postgresql_shared_preload_libraries | ansible.builtin.join(', ') }}"
+          - option: cron.database_name
+            value: "{{ postgresql_pg_cron_database }}"
+          - option: cron.timezone
+            value: "{{ postgresql_pg_cron_timezone }}"
 
     - name: Restart postgresql
       ansible.builtin.service:
@@ -82,29 +83,29 @@
       loop: "{{ postgresql_database_extensions }}"
 
     - name: Grant permissions for pg_cron
-      ansible.builtin.import_role:
+      ansible.builtin.include_role:
         name: geerlingguy.postgresql
-        vars:
-          postgresql_privs:
-            - db: "{{ item.database }}"
-              roles: "{{ item.user }}"
-              type: schema
-              objs: cron
-              privs: USAGE
-              state: present
-            - db: "{{ item.database }}"
-              roles: "{{ item.user }}"
-              objs: cron.job
-              privs: SELECT,UPDATE,REFERENCES
-              state: present
-            - db: "{{ item.database }}"
-              roles: "{{ item.user }}"
-              objs: cron.job_run_details
-              privs: SELECT
-              state: present
-            - db: "{{ item.database }}"
-              roles: "{{ item.user }}"
-              privs: pg_read_all_settings
-              state: present
+      vars:
+        postgresql_privs:
+          - db: "{{ item.database }}"
+            roles: "{{ item.user }}"
+            type: schema
+            objs: cron
+            privs: USAGE
+            state: present
+          - db: "{{ item.database }}"
+            roles: "{{ item.user }}"
+            objs: cron.job
+            privs: SELECT,UPDATE,REFERENCES
+            state: present
+          - db: "{{ item.database }}"
+            roles: "{{ item.user }}"
+            objs: cron.job_run_details
+            privs: SELECT
+            state: present
+          - db: "{{ item.database }}"
+            roles: "{{ item.user }}"
+            privs: pg_read_all_settings
+            state: present
       loop: "{{ postgresql_pg_cron_grant_users }}"
       when: postgresql_pg_cron_install

@@ -7,17 +7,17 @@ sshd_permit_root_login: "no" # can also be 'prohibit-password', 'forced-commands
 
 sshd_authorized_keys_command: "" # use '/usr/bin/sss_ssh_authorizedkeys' when in an SSSD domain
 
-sshd_allowed_groups: [ ]
-sshd_allowed_users: [ ]
-sshd_disallowed_groups: [ ]
-sshd_disallowed_users: [ ]
+sshd_allowed_groups: []
+sshd_allowed_users: []
+sshd_disallowed_groups: []
+sshd_disallowed_users: []
 
-sshd_subsystems: [ ]
+sshd_subsystems: []
 #  - name: sftp
 #    command: internal-sftp
 #    arguments: [ ]
 
-sshd_sftp_jails: [ ]
+sshd_sftp_jails: []
 #  - group: sftp
 #    command: internal-sftp
 #    directory: /home

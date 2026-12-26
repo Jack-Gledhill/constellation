@@ -36,6 +36,6 @@
           - "--notify-mode={{ acme_notifications_mode | int }}"
           - "--notify-source={{ acme_notifications_source }}"
       become: true
-      become_method: su
+      become_method: ansible.builtin.su
       become_user: "{{ acme_user }}"
       become_flags: "-s /bin/bash"

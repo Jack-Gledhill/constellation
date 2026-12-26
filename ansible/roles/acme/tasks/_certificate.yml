@@ -1,0 +1,46 @@
+---
+- name: Fail if server is invalid
+  ansible.builtin.fail:
+    msg: "server must be one of {{ acme_valid_servers | ansible.builtin.join(', ') }}"
+  when: item.server not in acme_valid_servers
+
+- name: Fail if keylength is invalid
+  ansible.builtin.fail:
+    msg: "keylength must be one of {{ acme_valid_keylengths | ansible.builtin.join(', ') }}"
+  when: item.keylength not in acme_valid_keylengths
+
+- ansible.builtin.set_fact:
+    domain_dir: "{{ [acme_certs_dir, item.domain] | ansible.builtin.path_join }}"
+
+- name: Create directory for domain
+  ansible.builtin.file:
+    path: "{{ domain_dir }}"
+    owner: "{{ acme_user }}"
+    group: "{{ acme_user_group }}"
+    mode: "u=rw,g=r,o=r"
+    state: directory
+
+- ansible.builtin.set_fact:
+    cert_file_path: "{{ [domain_dir, 'cert.pem'] | ansible.builtin.path_join }}"
+    key_file_path: "{{ [domain_dir, 'key.pem'] | ansible.builtin.path_join }}"
+    fullchain_file_path: "{{ [domain_dir, 'fullchain.pem'] | ansible.builtin.path_join }}"
+
+- name: Issue domain certificate
+  ansible.builtin.command:
+    chdir: "{{ acme_install_dir }}"
+    argv:
+      - "CF_TOKEN={{ item.cloudflare_token }}"
+      - "CF_ZONE_ID={{ item.cloudflare_zone_id }}"
+      - ./acme.sh
+      - --issue
+      - --dns=dns_cf
+      - "--domain={{ item.domain }}"
+      - "--keylength={{ item.key_length }}"
+      - "--server={{ item.server }}"
+      - "--cert-file={{ cert_file_path }}"
+      - "--key-file={{ key_file_path }}"
+      - "--fullchain-file={{ fullchain_file_path }}"
+  become: true
+  become_method: ansible.builtin.su
+  become_user: "{{ acme_user }}"
+  become_flags: "-s /bin/bash"

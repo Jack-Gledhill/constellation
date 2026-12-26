@@ -8,7 +8,7 @@
           - ssmtp
           - ca-certificates
         state: present
-        update_cache: yes
+        update_cache: true
 
     - name: Configure ssmtp
       ansible.builtin.template:

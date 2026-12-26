@@ -2,28 +2,32 @@
 - name: Configure host security and updates
   hosts: kube
   tasks:
-    - import_role: ssmtp
-    - import_role: sshd
-    - import_role: apt
-    - import_role: nvidia
+    - ansible.builtin.import_role:
+        name: ssmtp
+    - ansible.builtin.import_role:
+        name: sshd
+    - ansible.builtin.import_role:
+        name: apt
+    - ansible.builtin.import_role:
+        name: nvidia
 
 - name: Initialise the cluster
   hosts: kube
   tasks:
-    - import_role:
+    - ansible.builtin.import_role:
         name: kube
         tasks_from: init
 
 - name: Join other nodes to cluster
   hosts: kube
   tasks:
-    - import_role:
+    - ansible.builtin.import_role:
         name: kube
         tasks_from: join
 
 - name: Bootstrap ArgoCD
   hosts: kube
   tasks:
-    - import_role:
+    - ansible.builtin.import_role:
         name: kube
         tasks_from: bootstrap

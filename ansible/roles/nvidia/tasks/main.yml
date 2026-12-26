@@ -54,7 +54,7 @@
           - gnupg2
           - ca-certificates
         state: present
-        update_cache: yes
+        update_cache: true
 
     - name: Setup Container Toolkit repository
       ansible.builtin.deb822_repository:
@@ -73,7 +73,7 @@
           - libnvidia-container-tools={{ nvidia_container_toolkit_version }}
           - libnvidia-container1={{ nvidia_container_toolkit_version }}
         state: present
-        update_cache: yes
+        update_cache: true
 
     - name: Disable CGroups for Container Toolkit
       ansible.builtin.command: nvidia-ctk config --set nvidia-container-cli.no-cgroups --in-place

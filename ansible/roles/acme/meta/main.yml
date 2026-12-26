@@ -8,7 +8,7 @@ galaxy_info:
   min_ansible_version: 2.18.3
   galaxy_tags:
     - acme
-    - acme.sh
+    - acmesh
     - certbot
     - cloudflare
     - letsencrypt

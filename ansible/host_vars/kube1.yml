@@ -6,8 +6,8 @@ ansible_port: 22
 kube_join_server: ""
 kube_node_init_cluster: true
 kube_node_role: server
-kube_node_labels: [ ]
-kube_node_taints: [ ]
+kube_node_labels: []
+kube_node_taints: []
 
 nvidia_drivers_version: 580.178.04
 nvidia_drivers_installer_args:

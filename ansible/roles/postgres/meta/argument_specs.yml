@@ -3,10 +3,9 @@ argument_specs:
   main:
     short_description: Installs PostgreSQL with optionally several extensions
     description: |-
-      This role can be used to install and configure a PostgreSQL server on the host.
-      Optionally, a number of extensions can also be installed and configured using this role.
-      Currently, the role supports the pg_cron and vectorchord extensions.
-      The role uses Jeff Geerling's `postgresql` role under the hood to install and configure PostgreSQL.
+      This role can be used to install and configure a PostgreSQL server on the host. Optionally, a number of extensions
+      can also be installed and configured using this role. Currently, the role supports the pg_cron and vectorchord
+      extensions. The role uses Jeff Geerling's `postgresql` role under the hood to install and configure PostgreSQL.
     author:
       - Jack Gledhill
     options:
@@ -15,47 +14,47 @@ argument_specs:
         required: true
         default: 19
         description: |-
-          The version of PostgreSQL to install.
-          When installing the pg_cron extension, the version must be at least 15 or above.
+          The version of PostgreSQL to install. When installing the pg_cron extension, the version must be at least 15
+          or above.
       postgresql_vchord_install:
         type: bool
         required: false
         default: false
         description: |-
-          If true, the Pigsty fork of vectorchord extension will be installed on the host machine and PostgreSQL will be configured to run it automatically.
+          If true, the Pigsty fork of vectorchord extension will be installed on the host machine and PostgreSQL will be
+          configured to run it automatically.
       postgresql_vchord_version:
         type: str
         required: false
         default: 1.5.0
         description: |-
-          This is the version of vectorchord to install.
-          This variable is required if `postgresql_vchord_install` is true.
+          This is the version of vectorchord to install. This variable is required if `postgresql_vchord_install` is
+          true.
       postgresql_pg_cron_install:
         type: bool
         required: false
         default: false
         description: |-
-          When true, the pg_cron extension will be installed and configured on the host PostgreSQL database.
-          This extension requires `postgresql_version` to be at least v15 or above.
+          When true, the pg_cron extension will be installed and configured on the host PostgreSQL database. This
+          extension requires `postgresql_version` to be at least v15 or above.
       postgresql_pg_cron_database:
         type: str
         required: false
         default: postgres
         description: |-
-          This is the database that pg_cron will store its data in.
-          This database must already exist on the PostgreSQL server, or be created by including it in `postgresql_databases`.
+          This is the database that pg_cron will store its data in. This database must already exist on the PostgreSQL
+          server, or be created by including it in `postgresql_databases`.
       postgresql_pg_cron_timezone:
         type: str
         required: false
         default: UTC
         description: |-
-          A short code for the timezone that pg_cron's cron tasks will run under.
-          Defaults to UTC.
+          A short code for the timezone that pg_cron's cron tasks will run under. Defaults to UTC.
       postgresql_pg_cron_grant_users:
         type: list
         elements: dict
         required: false
-        default: [ ]
+        default: []
         description: |-
           A list of users to assign access to pg_cron within the given databases.
         options:
@@ -63,30 +62,30 @@ argument_specs:
             type: str
             required: true
             description: |-
-              The name of a database within which a user will have access to pg_cron.
-              This database must already exist or be created in `postgresql_databases`.
+              The name of a database within which a user will have access to pg_cron. This database must already exist
+              or be created in `postgresql_databases`.
           user:
             type: str
             required: true
             description: |-
-              The name of a user to assign access to pg_cron within the associated `database`.
-              This user must already exist or be created in `postgresql_users`.
+              The name of a user to assign access to pg_cron within the associated `database`. This user must already
+              exist or be created in `postgresql_users`.
       postgresql_shared_preload_libraries:
         type: list
         elements: str
         required: false
-        default: [ ]
+        default: []
         choices:
           - pg_cron
           - vchord.so
         description: |-
-          A list of extensions for PostgreSQL to run.
-          Each extension must be included in this list AND installed via the associated variable in order for it to work.
+          A list of extensions for PostgreSQL to run. Each extension must be included in this list AND installed via the
+          associated variable in order for it to work.
       postgresql_database_extensions:
         type: list
         elements: dict
         required: false
-        default: [ ]
+        default: []
         description: |-
           A list of extensions to setup within PostgreSQL databases.
         options:
@@ -94,8 +93,8 @@ argument_specs:
             type: str
             required: true
             description: |-
-              The name of a database to create an extension in.
-              This database must already exist or be created in `postgresql_databases`.
+              The name of a database to create an extension in. This database must already exist or be created in
+              `postgresql_databases`.
           extension:
             type: str
             required: true
@@ -103,5 +102,5 @@ argument_specs:
               - pg_cron
               - vchord
             description: |-
-              The name of the extension to create within the given database.
-              This extension have been installed on the machine AND be included in `postgresql_shared_preload_libraries`.
+              The name of the extension to create within the given database. This extension have been installed on the
+              machine AND be included in `postgresql_shared_preload_libraries`.

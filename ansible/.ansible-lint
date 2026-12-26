@@ -1,0 +1,26 @@
+---
+profile: production
+use_default_rules: true
+write_list:
+  - all
+
+kinds:
+  - playbook: "playbooks/*.{yml,yaml}"
+  - tasks: "roles/**/tasks/*.{yml,yaml}"
+  - vars: "roles/**/vars/*.{yml,yaml}"
+  - meta: "roles/**/meta/main.{yml,yaml}"
+
+exclude_paths:
+  - .cache/
+  - "roles/geerlingguy.*/"
+
+enable_list:
+  - no-log-password
+  - no-same-owner
+  - galaxy-version-incorrect
+  - yaml
+
+skip_list:
+  - name[missing]
+  - var-naming[no-role-prefix]
+  - no-changed-when

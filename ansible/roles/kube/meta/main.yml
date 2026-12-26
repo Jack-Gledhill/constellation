@@ -13,7 +13,6 @@ galaxy_info:
         - bookworm
   galaxy_tags:
     - kubernetes
-    - high-availability
     - k3s
 collections:
   - kubernetes.core

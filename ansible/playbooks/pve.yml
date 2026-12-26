@@ -2,25 +2,33 @@
 - name: Optimise power draw settings
   hosts: pve
   tasks:
-    - import_role: cpupower
-    - import_role: powertop
+    - ansible.builtin.import_role:
+        name: cpupower
+    - ansible.builtin.import_role:
+        name: powertop
 
 - name: Configure system security and updates
   hosts: pve
   tasks:
-    - import_role: ssmtp
-    - import_role: sshd
-    - import_role: apt
+    - ansible.builtin.import_role:
+        name: ssmtp
+    - ansible.builtin.import_role:
+        name: sshd
+    - ansible.builtin.import_role:
+        name: apt
 
 - name: Install NVIDIA drivers
   hosts: pve
   tasks:
-    - import_role: nvidia
+    - ansible.builtin.import_role:
+        name: nvidia
 
 - name: Configure ZFS and drives
   hosts: pve
   tasks:
-    - import_role: geerlingguy.hdparm
+    - ansible.builtin.import_role:
+        name: geerlingguy.hdparm
+
     - name: Create ZFS datasets
       community.general.zfs:
         name: "{{ item.path }}"

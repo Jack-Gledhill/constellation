@@ -10,7 +10,7 @@
           - openssl
           - socat
         state: present
-        update_cache: yes
+        update_cache: true
 
     - name: Download acme.sh installation script
       ansible.builtin.get_url:
@@ -34,6 +34,6 @@
           - "--log-level={{ acme_log_level | int }}"
           - "--syslog={{ acme_syslog_level | int }}"
       become: true
-      become_method: su
+      become_method: ansible.builtin.su
       become_user: "{{ acme_user }}"
       become_flags: "-s /bin/bash"

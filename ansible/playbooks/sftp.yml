@@ -2,7 +2,11 @@
 - name: Setup SFTP file server
   hosts: sftp
   tasks:
-    - import_role: ssmtp
-    - import_role: apt
-    - import_role: sssd
-    - import_role: sshd
+    - ansible.builtin.import_role:
+        name: ssmtp
+    - ansible.builtin.import_role:
+        name: apt
+    - ansible.builtin.import_role:
+        name: sssd
+    - ansible.builtin.import_role:
+        name: sshd

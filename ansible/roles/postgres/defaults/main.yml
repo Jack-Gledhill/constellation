@@ -7,15 +7,15 @@ postgresql_vchord_version: 1.5.0
 postgresql_pg_cron_install: false
 postgresql_pg_cron_database: postgres
 postgresql_pg_cron_timezone: UTC
-postgresql_pg_cron_grant_users: [ ] # allow regular users to use pg_cron
+postgresql_pg_cron_grant_users: [] # allow regular users to use pg_cron
 #  - database: postgres
 #    user: postgres
 
-postgresql_shared_preload_libraries: [ ]
+postgresql_shared_preload_libraries: []
 #  - pg_cron
 #  - vchord.so
 
-postgresql_database_extensions: [ ]
+postgresql_database_extensions: []
 #  - database: postgres
 #    extension: pg_cron
 #  - database: postgres

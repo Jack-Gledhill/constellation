@@ -1,22 +1,5 @@
 ---
 - name: Register ACME accounts
+  ansible.builtin.include_tasks:
+    file: _account.yml
   loop: "{{ acme_accounts }}"
-
-  block:
-    - name: Fail if server is invalid
-      ansible.builtin.fail:
-        msg: "server must be one of {{ acme_valid_servers | ansible.builtin.join(', ') }}"
-      when: item.server not in acme_valid_servers
-
-    - name: Register account
-      ansible.builtin.command:
-        chdir: "{{ acme_install_dir }}"
-        argv:
-          - ./acme.sh
-          - --register-account
-          - "--server={{ item.server }}"
-          - "--email={{ item.email }}"
-      become: true
-      become_method: su
-      become_user: "{{ acme_user }}"
-      become_flags: "-s /bin/bash"

@@ -1,6 +1,6 @@
 ---
-- import_tasks: user.yml
-- import_tasks: install.yml
-- import_tasks: notifications.yml
-- import_tasks: accounts.yml
-- import_tasks: certificates.yml
+- ansible.builtin.import_tasks: user.yml
+- ansible.builtin.import_tasks: install.yml
+- ansible.builtin.import_tasks: notifications.yml
+- ansible.builtin.import_tasks: accounts.yml
+- ansible.builtin.import_tasks: certificates.yml

@@ -1,11 +1,10 @@
+---
 pve:
   hosts:
     sagittarius:
-
 kube:
   hosts:
     kube1:
-
 postgres:
   hosts:
     postgres-sso:
@@ -19,7 +18,6 @@ postgres:
     postgres-splitpro:
     postgres-sure:
     postgres-open-webui:
-
 sftp:
   hosts:
     fs1: # User data

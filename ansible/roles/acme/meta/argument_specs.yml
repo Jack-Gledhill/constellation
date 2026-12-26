@@ -33,11 +33,9 @@ argument_specs:
           - 2
           - 3
         description: |-
-          Determines when acme.sh will send notifications.
-          0 disables notifications entirely.
-          1 only sends notifications when an error occurs.
-          2 sends notifications when a certificate is renewed or an error occurs.
-          3 sends notifications when a certificate is renewed or skipped, or an error occurs.
+          Determines when acme.sh will send notifications. 0 disables notifications entirely. 1 only sends notifications
+          when an error occurs. 2 sends notifications when a certificate is renewed or an error occurs. 3 sends
+          notifications when a certificate is renewed or skipped, or an error occurs.
       acme_notifications_binary:
         type: str
         required: false
@@ -61,8 +59,8 @@ argument_specs:
             type: str
             required: true
             description: |-
-              The email address that should own the ACME account.
-              This should be an inbox that is monitored, as ACME providers sometimes send emails regarding certificates.
+              The email address that should own the ACME account. This should be an inbox that is monitored, as ACME
+              providers sometimes send emails regarding certificates.
           server:
             type: str
             required: true
@@ -88,8 +86,8 @@ argument_specs:
             type: str
             required: true
             description: |-
-              The FQDN of the domain to issue the certificate for.
-              This can also be a subdomain, or a wildcard subdomain.
+              The FQDN of the domain to issue the certificate for. This can also be a subdomain, or a wildcard
+              subdomain.
           server:
             type: str
             required: true
@@ -102,8 +100,8 @@ argument_specs:
               - googletest
               - actalis
             description: |-
-              The ACME provider to use to issue/renew this certificate.
-              For the certificate to be issued, an account for this provider must exist or be given in `acme_accounts`.
+              The ACME provider to use to issue/renew this certificate. For the certificate to be issued, an account for
+              this provider must exist or be given in `acme_accounts`.
           key_length:
             type: str
             required: true
@@ -118,15 +116,17 @@ argument_specs:
               - mldsa-65
               - mldsa-87
             description: |-
-              Determines the algorithm and length of the keypair generated for a domain.
-              You should check the given `server` supports your chosen key length and algorithm.
+              Determines the algorithm and length of the keypair generated for a domain. You should check the given
+              `server` supports your chosen key length and algorithm.
           cloudflare_zone_id:
             type: str
             required: true
             description: |-
-              The ID of a Cloudflare Zone (i.e. root domain) which will be used to create the DNS01 challenge response record.
+              The ID of a Cloudflare Zone (i.e. root domain) which will be used to create the DNS01 challenge response
+              record.
           cloudflare_token:
             type: str
             required: true
             description: |-
-              A Cloudflare token to use when authenticating to the Cloudflare API to create the challenge response record.
+              A Cloudflare token to use when authenticating to the Cloudflare API to create the challenge response
+              record.

@@ -3,8 +3,8 @@ argument_specs:
   main:
     short_description: Installs SSSD and enrolls in an LDAP domain
     description: |-
-      This role installs SSSD and connects it to an existing domain via LDAP.
-      PAM and NSS are configured to use SSSD as a database for posix users and groups.
+      This role installs SSSD and connects it to an existing domain via LDAP. PAM and NSS are configured to use SSSD as
+      a database for posix users and groups.
     author:
       - Jack Gledhill
     options:
@@ -17,49 +17,47 @@ argument_specs:
         required: true
         default: /home/%u
         description: |-
-          Absolute path to the default home directory for users in the domain.
-          Use %u as a placeholder for the user's username
+          Absolute path to the default home directory for users in the domain. Use %u as a placeholder for the user's
+          username.
       sssd_default_shell:
         type: str
         required: true
         default: /usr/sbin/nologin
         description: |-
-          Path to the default shell for users in the domain.
-          By default, uses the nologin shell that prevents domain users from logging into the machine.
-          Use /bin/bash if domain users should be able to SSH into the machine.
+          Path to the default shell for users in the domain. By default, uses the nologin shell that prevents domain
+          users from logging into the machine. Use /bin/bash if domain users should be able to SSH into the machine.
       sssd_ldap_uri:
         type: str
         required: true
         description: |-
-          LDAP or LDAPS URI to the domain server to use.
-          Should include both the protocol and the port.
+          LDAP or LDAPS URI to the domain server to use. Should include both the protocol and the port.
       sssd_ldap_ca_cert:
         type: str
         required: true
         default: /etc/ssl/certs/ca-certificates.crt
         description: |-
-          Absolute path to a TLS public key file to use when validating the LDAP server over a secure connection.
-          By default, validates all certificates signed by a public Certificate Authority.
-          You should only need to change this path if the LDAP server uses a self-signed certificate.
+          Absolute path to a TLS public key file to use when validating the LDAP server over a secure connection. By
+          default, validates all certificates signed by a public Certificate Authority. You should only need to change
+          this path if the LDAP server uses a self-signed certificate.
       sssd_ldap_search_base:
         type: str
         required: true
         description: |-
-          The base LDAP query string to use when searching the domain server.
-          If your domain is called `example.com`, this variable would be `dc=example,dc=com`.
+          The base LDAP query string to use when searching the domain server. If your domain is called `example.com`,
+          this variable would be `dc=example,dc=com`.
       sssd_ldap_bind_dn:
         type: str
         required: true
         description: |-
-          DN which resolves to the bind user that SSSD will use to authenticate with the LDAP server.
-          This value is prepended to `sssd_ldap_search_base`, which should not be included in this variable.
-          When using LLDAP, this variable should be formatted like `uid=<username>,ou=people`.
+          DN which resolves to the bind user that SSSD will use to authenticate with the LDAP server. This value is
+          prepended to `sssd_ldap_search_base`, which should not be included in this variable. When using LLDAP, this
+          variable should be formatted like `uid=<username>,ou=people`.
       sssd_ldap_bind_password:
         type: str
         required: true
         description: |-
-          Password to use when authenticating to the LDAP server.
-          This value is secret, and should be encrypted by Ansible Vault.
+          Password to use when authenticating to the LDAP server. This value is secret, and should be encrypted by
+          Ansible Vault.
 
   leave:
     short_description: Leaves the LDAP domain without uninstalling SSSD

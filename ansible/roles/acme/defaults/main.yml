@@ -9,11 +9,11 @@ acme_notifications_to: ""
 acme_notifications_level: 1
 acme_notifications_binary: ssmtp
 
-acme_accounts: [ ]
+acme_accounts: []
 # - server: letsencrypt
 #   email: admin@example.com
 
-acme_certificates: [ ]
+acme_certificates: []
 # - domain: example.com
 #   server: letsencrypt
 #   key_length: ec-521

@@ -2,8 +2,13 @@
 - name: Setup PostgreSQL node
   hosts: postgres
   tasks:
-    - import_role: ssmtp
-    - import_role: sshd
-    - import_role: apt
-    - import_role: acme
-    - import_role: postgres
+    - ansible.builtin.import_role:
+        name: ssmtp
+    - ansible.builtin.import_role:
+        name: sshd
+    - ansible.builtin.import_role:
+        name: apt
+    - ansible.builtin.import_role:
+        name: acme
+    - ansible.builtin.import_role:
+        name: postgres
