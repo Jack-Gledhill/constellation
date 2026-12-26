@@ -9,17 +9,20 @@ variable "hostname" {
 }
 
 variable "description" {
-  type        = optional(string)
+  type        = string
+  default     = ""
   description = "Description of the container, which will show in the Notes menu"
 }
 
 variable "pool_id" {
-  type        = optional(string)
+  type        = string
+  default     = ""
   description = "Name of the resource pool this container should be part of"
 }
 
 variable "tags" {
-  type        = optional(list(string), [])
+  type        = list(string)
+  default     = []
   description = "List of tags to add to the container"
 }
 
@@ -29,12 +32,14 @@ variable "node" {
 }
 
 variable "cores" {
-  type        = optional(number, 2)
+  type        = number
+  default     = 2
   description = "Number of virtual CPU cores to give this container"
 }
 
 variable "ram" {
-  type        = optional(number, 1024)
+  type        = number
+  default     = 1024
   description = "Amount of RAM to allocate to this container in MB"
 }
 
@@ -59,21 +64,24 @@ variable "ip_address" {
 }
 
 variable "mount_points" {
-  type = optional(list(object({
+  type = list(object({
     path         = string
     datastore_id = string
     size         = optional(number, 8)
     backup       = optional(bool, true)
-  })), [])
+  }))
+  default     = []
   description = "List of sub-volumes to mount into the container"
 }
 
 variable "authorized_keys" {
-  type        = optional(list(string), [])
+  type        = list(string)
+  default     = []
   description = "List of SSH public keys to use for the root user"
 }
 
 variable "security_groups" {
-  type        = optional(list(string), [])
+  type        = list(string)
+  default     = []
   description = "List of security groups to use for this container's firewall"
 }

@@ -9,17 +9,20 @@ variable "hostname" {
 }
 
 variable "description" {
-  type        = optional(string)
+  type        = string
+  default     = ""
   description = "Description of the VM, which will show in the Notes menu"
 }
 
 variable "pool_id" {
-  type        = optional(string)
+  type        = string
+  default     = ""
   description = "Name of the resource pool this VM should be part of"
 }
 
 variable "tags" {
-  type        = optional(list(string), [])
+  type        = list(string)
+  default     = []
   description = "List of tags to add to the VM"
 }
 
@@ -29,12 +32,14 @@ variable "node" {
 }
 
 variable "cores" {
-  type        = optional(number, 2)
+  type        = number
+  default     = 2
   description = "Number of virtual CPU cores to give this VM"
 }
 
 variable "ram" {
-  type        = optional(number, 2048)
+  type        = number
+  default     = 2048
   description = "Amount of RAM to allocate to this VM in MB"
 }
 
@@ -59,30 +64,34 @@ variable "ip_address" {
 }
 
 variable "pcie_devices" {
-  type = optional(list(object({
+  type = list(object({
     device = string
     id     = string
-  })), [])
+  }))
+  default     = []
   description = "List of host PCIe devices to attach to this VM"
 }
 
 variable "disks" {
-  type = optional(list(object({
+  type = list(object({
     datastore_id = string
     interface    = string
     size         = optional(number, 64)
     ssd          = optional(bool, false)
     backup       = optional(bool, true)
-  })), [])
+  }))
+  default     = []
   description = "List of virtual disks to mount into the container"
 }
 
 variable "authorized_keys" {
-  type        = optional(list(string), [])
+  type        = list(string)
+  default     = []
   description = "List of SSH public keys to use for the root user"
 }
 
 variable "security_groups" {
-  type        = optional(list(string), [])
+  type        = list(string)
+  default     = []
   description = "List of security groups to use for this VM's firewall"
 }
