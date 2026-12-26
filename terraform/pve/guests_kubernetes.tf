@@ -16,6 +16,6 @@ module "kube1" {
     id     = "hostpci0"
     device = "0000:0a:00.0"
   }]
-  ssh_public_keys = local.ssh_public_keys
+  authorized_keys = local.authorized_keys
   security_groups = [proxmox_virtual_environment_cluster_firewall_security_group.kubernetes.id]
 }

@@ -68,7 +68,7 @@ variable "mount_points" {
   description = "List of sub-volumes to mount into the container"
 }
 
-variable "ssh_public_keys" {
+variable "authorized_keys" {
   type        = optional(list(string), [])
   description = "List of SSH public keys to use for the root user"
 }

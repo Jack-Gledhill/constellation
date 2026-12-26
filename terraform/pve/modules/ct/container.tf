@@ -66,7 +66,7 @@ resource "proxmox_virtual_environment_container" "container" {
     }
 
     user_account {
-      keys = var.ssh_public_keys
+      keys = var.authorized_keys
     }
   }
 }

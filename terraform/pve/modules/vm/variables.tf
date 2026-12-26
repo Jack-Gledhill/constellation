@@ -77,7 +77,7 @@ variable "disks" {
   description = "List of virtual disks to mount into the container"
 }
 
-variable "ssh_public_keys" {
+variable "authorized_keys" {
   type        = optional(list(string), [])
   description = "List of SSH public keys to use for the root user"
 }

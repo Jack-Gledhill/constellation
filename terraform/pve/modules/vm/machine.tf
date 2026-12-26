@@ -85,7 +85,7 @@ resource "proxmox_virtual_environment_vm" "machine" {
 
     user_account {
       username = "root"
-      keys     = var.ssh_public_keys
+      keys     = var.authorized_keys
     }
   }
 
