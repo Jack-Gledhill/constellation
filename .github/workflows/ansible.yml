@@ -5,6 +5,10 @@ on:
       - "ansible/*"
       - ".github/workflows/ansible.yml"
 
+defaults:
+  run:
+    working-directory: ansible
+
 jobs:
   lint:
     runs-on: ubuntu-latest
