@@ -3,7 +3,7 @@ extends: default
 
 ignore:
   - ".venv/"
-  - "roles/geerlingguy.*/"
+  - ".ansible/"
 
 rules:
   line-length:

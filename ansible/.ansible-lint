@@ -10,10 +10,6 @@ kinds:
   - vars: "roles/**/vars/*.{yml,yaml}"
   - meta: "roles/**/meta/main.{yml,yaml}"
 
-exclude_paths:
-  - .cache/
-  - "roles/geerlingguy.*/"
-
 enable_list:
   - no-log-password
   - no-same-owner
